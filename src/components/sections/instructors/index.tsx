@@ -36,24 +36,104 @@ const layouts = [
   },
 ] as const;
 
+function InstructorsBackdrop() {
+  return (
+    <div
+      aria-hidden
+      className="pointer-events-none absolute inset-0 overflow-hidden"
+    >
+      <motion.div
+        className="absolute top-20 -left-12 size-48 rounded-full bg-brand/20 blur-3xl"
+        animate={{ x: [0, 28, 0], opacity: [0.3, 0.55, 0.3] }}
+        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.div
+        className="absolute right-[-4%] bottom-16 size-56 rounded-full bg-[#ff7a45]/14 blur-3xl"
+        animate={{ y: [0, -22, 0], opacity: [0.25, 0.5, 0.25] }}
+        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+      />
+
+      {/* Concentric “team” rings */}
+      <motion.div
+        className="absolute top-[12%] right-[8%] size-36 rounded-full border border-brand/20"
+        animate={{ scale: [1, 1.12, 1], opacity: [0.35, 0.65, 0.35] }}
+        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.div
+        className="absolute top-[16%] right-[10.5%] size-24 rounded-full border border-dashed border-ink/15"
+        animate={{ rotate: 360 }}
+        transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
+      />
+      <motion.div
+        className="absolute bottom-[18%] left-[4%] size-28 rounded-full border-2 border-brand/15"
+        animate={{ scale: [1, 1.18, 1], opacity: [0.25, 0.55, 0.25] }}
+        transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
+      />
+
+      {/* Soft diagonal path marks */}
+      {[0, 1, 2].map((i) => (
+        <motion.span
+          key={`slash-${i}`}
+          className="absolute h-16 w-[2px] rounded-full bg-ink/8"
+          style={{
+            top: `${28 + i * 18}%`,
+            left: `${72 + i * 4}%`,
+            rotate: "28deg",
+          }}
+          animate={{ opacity: [0.15, 0.45, 0.15], y: [0, -10, 0] }}
+          transition={{
+            duration: 4 + i * 0.6,
+            delay: i * 0.4,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        />
+      ))}
+
+      {/* Floating avatar dots */}
+      {[
+        { top: "24%", left: "14%", size: 10, color: "bg-brand/50" },
+        { top: "48%", left: "8%", size: 7, color: "bg-ink/25" },
+        { top: "70%", left: "18%", size: 9, color: "bg-[#ff7a45]/40" },
+        { top: "34%", left: "88%", size: 8, color: "bg-brand/40" },
+        { top: "62%", left: "82%", size: 11, color: "bg-ink/20" },
+      ].map((dot, i) => (
+        <motion.span
+          key={`dot-${i}`}
+          className={`absolute rounded-full ${dot.color}`}
+          style={{
+            top: dot.top,
+            left: dot.left,
+            width: dot.size,
+            height: dot.size,
+          }}
+          animate={{ y: [0, -14, 0], opacity: [0.35, 0.85, 0.35] }}
+          transition={{
+            duration: 3.4 + i * 0.35,
+            delay: i * 0.25,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        />
+      ))}
+
+      {/* Soft arc / smile stroke */}
+      <motion.div
+        className="absolute top-[8%] left-[22%] h-20 w-40 rounded-[50%] border-b-2 border-brand/20"
+        animate={{ rotate: [-4, 4, -4], opacity: [0.3, 0.6, 0.3] }}
+        transition={{ duration: 7.5, repeat: Infinity, ease: "easeInOut" }}
+      />
+    </div>
+  );
+}
+
 export function Instructors() {
   return (
     <section
       id="instructors"
       className="relative scroll-mt-24 overflow-hidden border-b bg-[#f7f4ef]"
     >
-      <motion.div
-        aria-hidden
-        className="pointer-events-none absolute top-24 -left-10 size-44 rounded-full bg-brand/20 blur-3xl"
-        animate={{ x: [0, 24, 0], opacity: [0.35, 0.6, 0.35] }}
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <motion.div
-        aria-hidden
-        className="pointer-events-none absolute right-0 bottom-20 size-52 rounded-full bg-[#ff7a45]/15 blur-3xl"
-        animate={{ y: [0, -20, 0], opacity: [0.3, 0.55, 0.3] }}
-        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-      />
+      <InstructorsBackdrop />
 
       <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
         <Reveal className="max-w-2xl" y={20}>
