@@ -36,7 +36,7 @@ export function Footer() {
                 href={item.href}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex size-10 items-center justify-center rounded-full border bg-background transition-transform hover:-translate-y-0.5 hover:border-brand/40"
+                className="inline-flex size-10 cursor-pointer items-center justify-center rounded-full border bg-background transition-transform hover:scale-[1.06] hover:border-brand/40"
                 aria-label={item.label}
               >
                 <Image src={item.icon} alt="" width={18} height={18} />
@@ -46,13 +46,13 @@ export function Footer() {
               href={links.tiktok}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex h-10 items-center rounded-full border bg-background px-3 text-xs font-semibold transition-transform hover:-translate-y-0.5 hover:border-brand/40"
+              className="inline-flex h-10 cursor-pointer items-center rounded-full border bg-background px-3 text-xs font-semibold transition-transform hover:scale-[1.03] hover:border-brand/40"
             >
               TikTok
             </a>
             <a
               href={links.viber}
-              className="inline-flex h-10 items-center rounded-full border bg-background px-3 text-xs font-semibold transition-transform hover:-translate-y-0.5 hover:border-brand/40"
+              className="inline-flex h-10 cursor-pointer items-center rounded-full border bg-background px-3 text-xs font-semibold transition-transform hover:scale-[1.03] hover:border-brand/40"
             >
               Viber
             </a>

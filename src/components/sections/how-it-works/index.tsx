@@ -19,9 +19,9 @@ export function HowItWorks() {
   const dotTop = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
   return (
-    <section id="how" className="scroll-mt-24 border-b bg-surface">
-      <div className="mx-auto max-w-5xl px-4 pt-16 sm:px-6 lg:pt-20">
-        <Reveal className="max-w-2xl">
+    <section id="how" className="scroll-mt-24 overflow-hidden border-b bg-surface">
+      <div className="mx-auto max-w-5xl px-4 pt-14 min-[420px]:pt-16 sm:px-6 lg:pt-20">
+        <Reveal className="max-w-2xl" y={20}>
           <p className="mb-3 text-sm font-semibold tracking-wide text-brand-ink uppercase">
             Як навчаємось
           </p>
@@ -34,7 +34,23 @@ export function HowItWorks() {
         </Reveal>
       </div>
 
-      <div ref={trackRef} className="relative mx-auto max-w-5xl px-4 pb-12 sm:px-6">
+      <div
+        ref={trackRef}
+        className="relative mx-auto max-w-5xl px-4 pb-12 min-[420px]:pl-10 sm:px-6 md:pl-6"
+      >
+        {/* Мобільна лінія зліва — від 420px */}
+        <div className="absolute top-2 bottom-12 left-4 hidden w-px bg-border min-[420px]:block md:hidden">
+          <motion.div
+            style={{ height: lineHeight }}
+            className="w-full origin-top bg-brand"
+          />
+          <motion.div
+            style={{ top: dotTop }}
+            className="absolute left-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-background bg-brand shadow-[0_0_0_3px_rgba(255,196,0,0.25)]"
+          />
+        </div>
+
+        {/* Desktop лінія по центру */}
         <div className="absolute top-2 bottom-12 left-1/2 hidden w-px -translate-x-1/2 bg-border md:block">
           <motion.div
             style={{ height: lineHeight }}
@@ -55,24 +71,28 @@ export function HowItWorks() {
             return (
               <li
                 key={step.step}
-                className="grid min-h-[44vh] items-center gap-6 md:min-h-[46vh] md:grid-cols-2 md:gap-10"
+                className="grid min-h-[auto] items-center gap-5 min-[420px]:min-h-[38vh] md:min-h-[46vh] md:grid-cols-2 md:gap-10"
               >
                 <motion.article
                   initial={{
                     opacity: 0,
-                    y: 48,
-                    x: isLeft ? -32 : 32,
-                    rotate: isLeft ? -1.5 : 1.5,
+                    y: 36,
+                    x: 0,
+                    rotate: isLeft ? -1.2 : 1.2,
                   }}
-                  whileInView={{ opacity: 1, y: 0, x: 0, rotate: isLeft ? -0.8 : 0.8 }}
-                  viewport={{ once: false, amount: 0.3 }}
+                  whileInView={{
+                    opacity: 1,
+                    y: 0,
+                    x: 0,
+                    rotate: isLeft ? -0.6 : 0.6,
+                  }}
+                  viewport={{ once: false, amount: 0.22 }}
                   transition={{
-                    duration: 0.55,
+                    duration: 0.5,
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   className={cn(
-                    "relative isolate overflow-hidden p-6 sm:p-7",
-                    // кут «квитка» + сильний акцент
+                    "relative isolate overflow-hidden p-5 min-[420px]:p-6 sm:p-7",
                     "rounded-[1.75rem] rounded-tr-[2.75rem]",
                     isDark
                       ? "bg-ink text-white shadow-[0_24px_50px_rgba(20,20,20,0.28)]"
@@ -82,7 +102,6 @@ export function HowItWorks() {
                       : "md:col-start-2 md:row-start-1"
                   )}
                 >
-                  {/* жовтий кут */}
                   <div
                     className={cn(
                       "pointer-events-none absolute -right-8 -top-8 size-28 rotate-12",
@@ -93,11 +112,10 @@ export function HowItWorks() {
                     }}
                   />
 
-                  {/* гігантський watermark номер */}
                   <span
                     aria-hidden
                     className={cn(
-                      "pointer-events-none absolute -bottom-6 -right-2 select-none text-[7.5rem] leading-none font-extrabold tracking-tighter sm:text-[9rem]",
+                      "pointer-events-none absolute -bottom-6 -right-2 select-none text-[6.5rem] leading-none font-extrabold tracking-tighter min-[420px]:text-[7.5rem] sm:text-[9rem]",
                       isDark ? "text-white/5" : "text-brand/20"
                     )}
                   >
@@ -125,7 +143,13 @@ export function HowItWorks() {
                           )}
                         />
                       </div>
-                      <span
+                      <motion.span
+                        animate={{ y: [0, -4, 0] }}
+                        transition={{
+                          duration: 2 + index * 0.15,
+                          repeat: Infinity,
+                          ease: "easeInOut",
+                        }}
                         className={cn(
                           "inline-flex size-12 shrink-0 items-center justify-center rounded-2xl text-sm font-black",
                           isDark
@@ -134,19 +158,19 @@ export function HowItWorks() {
                         )}
                       >
                         {step.step}
-                      </span>
+                      </motion.span>
                     </div>
 
                     <ul className="space-y-2.5">
                       {step.items.map((item, itemIndex) => (
                         <motion.li
                           key={item}
-                          initial={{ opacity: 0, x: isLeft ? -10 : 10 }}
-                          whileInView={{ opacity: 1, x: 0 }}
-                          viewport={{ once: false, amount: 0.4 }}
+                          initial={{ opacity: 0, y: 12 }}
+                          whileInView={{ opacity: 1, y: 0 }}
+                          viewport={{ once: false, amount: 0.35 }}
                           transition={{
-                            delay: 0.1 + itemIndex * 0.06,
-                            duration: 0.3,
+                            delay: 0.08 + itemIndex * 0.05,
+                            duration: 0.28,
                           }}
                           className={cn(
                             "flex gap-3 rounded-2xl px-3 py-2.5 text-sm leading-relaxed sm:text-[0.95rem]",
@@ -158,9 +182,7 @@ export function HowItWorks() {
                           <span
                             className={cn(
                               "mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold",
-                              isDark
-                                ? "bg-brand text-brand-foreground"
-                                : "bg-brand text-brand-foreground"
+                              "bg-brand text-brand-foreground"
                             )}
                           >
                             {itemIndex + 1}
@@ -193,20 +215,16 @@ export function HowItWorks() {
                 </motion.article>
 
                 <motion.div
-                  initial={{
-                    opacity: 0,
-                    scale: 0.94,
-                    x: isLeft ? 24 : -24,
-                  }}
-                  whileInView={{ opacity: 1, scale: 1, x: 0 }}
-                  viewport={{ once: false, amount: 0.3 }}
+                  initial={{ opacity: 0, scale: 0.92, y: 24 }}
+                  whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                  viewport={{ once: false, amount: 0.25 }}
                   transition={{
-                    duration: 0.55,
-                    delay: 0.06,
+                    duration: 0.5,
+                    delay: 0.05,
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   className={cn(
-                    "relative mx-auto aspect-square w-full max-w-[280px] sm:max-w-[320px] md:max-w-[380px]",
+                    "relative mx-auto aspect-square w-full max-w-[220px] min-[420px]:max-w-[260px] sm:max-w-[320px] md:max-w-[380px]",
                     isLeft
                       ? "md:col-start-2 md:row-start-1"
                       : "md:col-start-1 md:row-start-1"
@@ -215,14 +233,15 @@ export function HowItWorks() {
                   <motion.div
                     className="relative size-full"
                     animate={{
-                      y: [0, -8, 0],
-                      scale: [1, 1.03, 1],
+                      y: [0, -10, 0],
+                      rotate: [0, index % 2 === 0 ? 3 : -3, 0],
+                      scale: [1, 1.04, 1],
                     }}
                     transition={{
-                      duration: 3.6 + index * 0.35,
+                      duration: 2.4 + index * 0.2,
                       repeat: Infinity,
-                      ease: "easeInOut",
-                      delay: index * 0.2,
+                      ease: [0.45, 0, 0.55, 1],
+                      delay: index * 0.12,
                     }}
                   >
                     <Image
@@ -231,7 +250,7 @@ export function HowItWorks() {
                       fill
                       unoptimized
                       className="object-contain"
-                      sizes="(max-width: 768px) 280px, 380px"
+                      sizes="(max-width: 420px) 220px, (max-width: 768px) 260px, 380px"
                     />
                   </motion.div>
                 </motion.div>

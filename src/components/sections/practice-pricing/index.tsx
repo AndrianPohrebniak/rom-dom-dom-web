@@ -4,7 +4,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { Reveal } from "@/components/motion/reveal";
 import { Price } from "@/components/price";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { prices } from "@/constants/prices";
 import {
   practiceIncludes,
@@ -19,19 +19,22 @@ function SideIcons() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none absolute inset-0 hidden overflow-hidden lg:block"
+      className="pointer-events-none absolute inset-0 overflow-hidden min-[420px]:block"
     >
       {practiceSideIcons.map((icon, index) => (
         <motion.div
           key={`${icon.src}-${index}`}
           className={cn(
-            "absolute opacity-30",
-            icon.side === "left" ? "left-4 xl:left-8" : "right-4 xl:right-8"
+            "absolute opacity-25 lg:opacity-30",
+            icon.side === "left"
+              ? "left-1 min-[420px]:left-2 lg:left-4 xl:left-8"
+              : "right-1 min-[420px]:right-2 lg:right-4 xl:right-8",
+            !icon.mobile && "hidden lg:block"
           )}
-          style={{ top: icon.top, width: icon.size, height: icon.size }}
+          style={{ top: icon.top }}
           animate={{
             rotate: icon.side === "left" ? [0, 360] : [0, -360],
-            y: [0, index % 2 === 0 ? -12 : 12, 0],
+            y: [0, index % 2 === 0 ? -10 : 10, 0],
           }}
           transition={{
             rotate: {
@@ -40,23 +43,115 @@ function SideIcons() {
               ease: "linear",
             },
             y: {
-              duration: 3.2 + index * 0.25,
+              duration: 2.4 + index * 0.2,
               repeat: Infinity,
               ease: "easeInOut",
             },
           }}
         >
-          <Image
-            src={icon.src}
-            alt=""
-            width={icon.size}
-            height={icon.size}
-            unoptimized
-            className="size-full"
-          />
+          <div
+            className="lg:hidden"
+            style={{ width: icon.size, height: icon.size }}
+          >
+            <Image
+              src={icon.src}
+              alt=""
+              width={icon.size}
+              height={icon.size}
+              unoptimized
+              className="size-full"
+            />
+          </div>
+          <div
+            className="hidden lg:block"
+            style={{ width: icon.sizeLg, height: icon.sizeLg }}
+          >
+            <Image
+              src={icon.src}
+              alt=""
+              width={icon.sizeLg}
+              height={icon.sizeLg}
+              unoptimized
+              className="size-full"
+            />
+          </div>
         </motion.div>
       ))}
     </div>
+  );
+}
+
+const carToneClass = {
+  brand: "",
+  white: "brightness-0 invert",
+  ink: "brightness-0",
+  rose: "hue-rotate-[310deg] saturate-150",
+  sky: "hue-rotate-[180deg] saturate-125 brightness-110",
+  lime: "hue-rotate-[70deg] saturate-140",
+} as const;
+
+/** Анімована машинка всередині картки */
+function CardCar({
+  src,
+  className,
+  spin = "cw",
+  tone = "brand",
+  delay = 0,
+  duration = 9,
+}: {
+  src: string;
+  className?: string;
+  spin?: "cw" | "ccw";
+  tone?: keyof typeof carToneClass;
+  delay?: number;
+  duration?: number;
+}) {
+  return (
+    <motion.div
+      aria-hidden
+      className={cn("pointer-events-none absolute z-0", className)}
+      animate={{
+        y: [0, -10, 0],
+        x: [0, spin === "cw" ? 8 : -8, 0],
+        rotate: spin === "cw" ? [0, 360] : [0, -360],
+        scale: [1, 1.1, 1],
+      }}
+      transition={{
+        y: {
+          duration: 2.1,
+          repeat: Infinity,
+          ease: [0.45, 0, 0.55, 1],
+          delay,
+        },
+        x: {
+          duration: 2.5,
+          repeat: Infinity,
+          ease: [0.45, 0, 0.55, 1],
+          delay,
+        },
+        rotate: {
+          duration,
+          repeat: Infinity,
+          ease: "linear",
+          delay,
+        },
+        scale: {
+          duration: 2.1,
+          repeat: Infinity,
+          ease: "easeInOut",
+          delay,
+        },
+      }}
+    >
+      <Image
+        src={src}
+        alt=""
+        width={72}
+        height={72}
+        unoptimized
+        className={cn("h-auto w-full drop-shadow-md", carToneClass[tone])}
+      />
+    </motion.div>
   );
 }
 
@@ -68,8 +163,8 @@ export function PracticePricing() {
     >
       <SideIcons />
 
-      <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
-        <Reveal className="mx-auto max-w-2xl text-center">
+      <div className="relative z-[1] mx-auto max-w-6xl px-4 py-14 min-[420px]:py-16 sm:px-6 lg:py-20">
+        <Reveal className="mx-auto max-w-2xl text-center" y={20}>
           <p className="mb-3 text-sm font-semibold tracking-wide text-brand-ink uppercase">
             Практика
           </p>
@@ -82,54 +177,73 @@ export function PracticePricing() {
           </p>
         </Reveal>
 
-        <div className="mt-12 grid gap-5 lg:grid-cols-3">
-          {/* Практичний курс */}
-          <Reveal x={-20}>
-            <article className="relative flex h-full flex-col overflow-hidden rounded-[1.75rem] rounded-bl-[2.5rem] bg-surface p-6 ring-1 ring-ink/8 sm:p-7">
+        <div className="mt-10 grid gap-5 min-[420px]:mt-12 lg:grid-cols-3">
+          <Reveal y={24}>
+            <article className="relative flex h-full flex-col overflow-hidden rounded-[1.75rem] rounded-bl-[2.5rem] bg-surface p-5 ring-1 ring-ink/8 min-[420px]:p-6 sm:p-7">
               <div className="absolute -left-6 top-8 h-24 w-3 -rotate-12 rounded-full bg-brand" />
-              <p className="text-[11px] font-bold tracking-[0.18em] text-brand-ink uppercase">
-                Курс
-              </p>
-              <h3 className="mt-2 text-2xl font-extrabold tracking-tight text-ink">
-                {prices.practice.title}
-              </h3>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Лише практика після теорії
-              </p>
-              <Price
-                className="mt-5"
-                amount={prices.practice.amount}
-                period={prices.practice.period}
+              <CardCar
+                src="/icons/cars/car-1.svg"
+                tone="brand"
+                className="right-2 top-6 w-11 opacity-55 min-[420px]:w-12 sm:w-14"
               />
-              <ul className="mt-6 flex-1 space-y-2">
-                {practiceIncludes.map((item, i) => (
-                  <li
-                    key={item}
-                    className="flex gap-3 rounded-xl bg-background/80 px-3 py-2 text-sm text-ink/80"
-                  >
-                    <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-brand text-[11px] font-bold text-brand-foreground">
-                      {i + 1}
-                    </span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <button
-                type="button"
-                onClick={openLeadDialog}
-                className={cn(
-                  buttonVariants({ variant: "outline", size: "lg" }),
-                  "mt-7 h-11 rounded-full border-ink/20"
-                )}
-              >
-                Записатися на практику
-              </button>
+              <CardCar
+                src="/icons/cars/car-2.svg"
+                spin="ccw"
+                tone="ink"
+                delay={0.35}
+                duration={11}
+                className="bottom-20 left-4 w-10 opacity-35 min-[420px]:w-12"
+              />
+              <CardCar
+                src="/icons/cars/car-7.svg"
+                tone="rose"
+                delay={0.55}
+                duration={10}
+                className="right-4 bottom-28 w-9 opacity-50 min-[420px]:w-11"
+              />
+              <div className="relative z-[1]">
+                <p className="text-[11px] font-bold tracking-[0.18em] text-brand-ink uppercase">
+                  Курс
+                </p>
+                <h3 className="mt-2 text-2xl font-extrabold tracking-tight text-ink">
+                  {prices.practice.title}
+                </h3>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Лише практика після теорії
+                </p>
+                <Price
+                  className="mt-5"
+                  amount={prices.practice.amount}
+                  period={prices.practice.period}
+                />
+                <ul className="mt-6 flex-1 space-y-2">
+                  {practiceIncludes.map((item, i) => (
+                    <li
+                      key={item}
+                      className="flex gap-3 rounded-xl bg-background/80 px-3 py-2 text-sm text-ink/80"
+                    >
+                      <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-brand text-[11px] font-bold text-brand-foreground">
+                        {i + 1}
+                      </span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="lg"
+                  onClick={openLeadDialog}
+                  className="mt-7"
+                >
+                  Записатися на практику
+                </Button>
+              </div>
             </article>
           </Reveal>
 
-          {/* Повний шлях — dark unusual */}
-          <Reveal delay={0.06}>
-            <article className="relative flex h-full flex-col overflow-hidden rounded-[1.75rem] rounded-tr-[2.75rem] bg-ink p-6 text-white shadow-[0_24px_50px_rgba(20,20,20,0.25)] sm:p-7 lg:-translate-y-3">
+          <Reveal delay={0.06} y={24}>
+            <article className="relative flex h-full flex-col overflow-hidden rounded-[1.75rem] rounded-tr-[2.75rem] bg-ink p-5 text-white shadow-[0_24px_50px_rgba(20,20,20,0.25)] min-[420px]:p-6 sm:p-7 lg:-translate-y-3">
               <div
                 className="pointer-events-none absolute -right-4 -top-4 size-28 bg-brand"
                 style={{ clipPath: "polygon(0 0, 100% 0, 100% 100%)" }}
@@ -140,95 +254,142 @@ export function PracticePricing() {
               >
                 40
               </span>
-              <p className="relative text-[11px] font-bold tracking-[0.18em] text-brand uppercase">
-                Топ вибір
-              </p>
-              <h3 className="relative mt-2 text-2xl font-extrabold tracking-tight">
-                {prices.full.title}
-              </h3>
-              <p className="relative mt-1 text-sm text-white/65">
-                Теорія + 40 годин практики
-              </p>
-              <Price
-                className="relative mt-5"
-                amount={prices.full.amount}
-                oldAmount={prices.full.oldAmount}
-                period={prices.full.period}
-                inverted
+              <CardCar
+                src="/icons/cars/car-5.svg"
+                spin="ccw"
+                tone="white"
+                className="right-3 top-16 w-11 opacity-45 min-[420px]:w-14"
               />
-              <ul className="relative mt-6 flex-1 space-y-2">
-                {fullIncludes.map((item, i) => (
-                  <li
-                    key={item}
-                    className="flex gap-3 rounded-xl bg-white/5 px-3 py-2 text-sm text-white/85"
-                  >
-                    <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-brand text-[11px] font-bold text-brand-foreground">
-                      {i + 1}
-                    </span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <button
-                type="button"
-                onClick={openLeadDialog}
-                className={cn(
-                  buttonVariants({ size: "lg" }),
-                  "relative mt-7 h-11 rounded-full bg-brand font-semibold text-brand-foreground hover:bg-brand/90"
-                )}
-              >
-                Залишити заявку
-              </button>
+              <CardCar
+                src="/icons/cars/car-4.svg"
+                tone="brand"
+                delay={0.2}
+                duration={8}
+                className="left-3 top-[46%] w-10 opacity-50 min-[420px]:w-12"
+              />
+              <CardCar
+                src="/icons/cars/car-6.svg"
+                spin="ccw"
+                tone="white"
+                delay={0.45}
+                duration={12}
+                className="right-6 bottom-16 w-9 opacity-35 min-[420px]:w-11"
+              />
+              <div className="relative z-[1]">
+                <p className="text-[11px] font-bold tracking-[0.18em] text-brand uppercase">
+                  Топ вибір
+                </p>
+                <h3 className="mt-2 text-2xl font-extrabold tracking-tight">
+                  {prices.full.title}
+                </h3>
+                <p className="mt-1 text-sm text-white/65">
+                  Теорія + 40 годин практики
+                </p>
+                <Price
+                  className="mt-5"
+                  amount={prices.full.amount}
+                  oldAmount={prices.full.oldAmount}
+                  period={prices.full.period}
+                  inverted
+                />
+                <ul className="mt-6 flex-1 space-y-2">
+                  {fullIncludes.map((item, i) => (
+                    <li
+                      key={item}
+                      className="flex gap-3 rounded-xl bg-white/5 px-3 py-2 text-sm text-white/85"
+                    >
+                      <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-brand text-[11px] font-bold text-brand-foreground">
+                        {i + 1}
+                      </span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <Button
+                  type="button"
+                  variant="brand"
+                  size="lg"
+                  onClick={openLeadDialog}
+                  className="mt-7"
+                >
+                  Залишити заявку
+                </Button>
+              </div>
             </article>
           </Reveal>
 
-          {/* Додатковий урок 800 / 2 год */}
-          <Reveal delay={0.1} x={20}>
-            <article className="relative flex h-full flex-col overflow-hidden rounded-[1.75rem] rounded-br-[2.5rem] border-2 border-dashed border-brand/60 bg-[linear-gradient(160deg,#fffef5_0%,#ffffff_55%,#fff8d6_100%)] p-6 sm:p-7">
-              <div className="absolute right-4 top-4 size-10 rounded-full border-2 border-brand/40" />
+          <Reveal delay={0.1} y={24}>
+            <article className="relative flex h-full flex-col overflow-hidden rounded-[1.75rem] rounded-br-[2.5rem] border-2 border-dashed border-brand/60 bg-[linear-gradient(160deg,#fffef5_0%,#ffffff_55%,#fff8d6_100%)] p-5 min-[420px]:p-6 sm:p-7">
+              <motion.div
+                aria-hidden
+                className="absolute right-4 top-4 size-10 rounded-full border-2 border-brand/40"
+                animate={{ scale: [1, 1.12, 1], rotate: [0, 90, 0] }}
+                transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+              />
               <div className="absolute right-7 top-7 size-4 rounded-full bg-brand" />
-              <p className="text-[11px] font-bold tracking-[0.18em] text-brand-ink uppercase">
-                Extra
-              </p>
-              <h3 className="mt-2 text-2xl font-extrabold tracking-tight text-ink">
-                {prices.extraLesson.title}
-              </h3>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Якщо брати уроки додатково
-              </p>
-              <div className="mt-5">
-                <Price
-                  amount={prices.extraLesson.amount}
-                  period={prices.extraLesson.period}
-                />
-                <p className="mt-2 text-sm font-medium text-brand-ink">
-                  {prices.extraLesson.amount} грн за{" "}
-                  {prices.extraLesson.hours} години
+              <CardCar
+                src="/icons/cars/car-3.svg"
+                tone="brand"
+                className="left-3 top-14 w-10 opacity-50 min-[420px]:w-12"
+              />
+              <CardCar
+                src="/icons/cars/car-6.svg"
+                spin="ccw"
+                tone="sky"
+                delay={0.25}
+                duration={10}
+                className="right-3 top-[40%] w-11 opacity-45 min-[420px]:w-12"
+              />
+              <CardCar
+                src="/icons/cars/car-8.svg"
+                tone="lime"
+                delay={0.5}
+                duration={13}
+                className="bottom-24 left-[40%] w-9 opacity-40 min-[420px]:w-11"
+              />
+              <div className="relative z-[1]">
+                <p className="text-[11px] font-bold tracking-[0.18em] text-brand-ink uppercase">
+                  Extra
                 </p>
+                <h3 className="mt-2 text-2xl font-extrabold tracking-tight text-ink">
+                  {prices.extraLesson.title}
+                </h3>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Якщо брати уроки додатково
+                </p>
+                <div className="mt-5">
+                  <Price
+                    amount={prices.extraLesson.amount}
+                    period={prices.extraLesson.period}
+                  />
+                  <p className="mt-2 text-sm font-medium text-brand-ink">
+                    {prices.extraLesson.amount} грн за{" "}
+                    {prices.extraLesson.hours} години
+                  </p>
+                </div>
+                <ul className="mt-6 flex-1 space-y-2">
+                  {extraLessonIncludes.map((item, i) => (
+                    <li
+                      key={item}
+                      className="flex gap-3 rounded-xl bg-white/80 px-3 py-2 text-sm text-ink/80 ring-1 ring-brand/15"
+                    >
+                      <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-ink text-[11px] font-bold text-white">
+                        {i + 1}
+                      </span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <Button
+                  type="button"
+                  variant="ink"
+                  size="lg"
+                  onClick={openLeadDialog}
+                  className="mt-7"
+                >
+                  Забронювати урок
+                </Button>
               </div>
-              <ul className="mt-6 flex-1 space-y-2">
-                {extraLessonIncludes.map((item, i) => (
-                  <li
-                    key={item}
-                    className="flex gap-3 rounded-xl bg-white/80 px-3 py-2 text-sm text-ink/80 ring-1 ring-brand/15"
-                  >
-                    <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-ink text-[11px] font-bold text-white">
-                      {i + 1}
-                    </span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <button
-                type="button"
-                onClick={openLeadDialog}
-                className={cn(
-                  buttonVariants({ size: "lg" }),
-                  "mt-7 h-11 rounded-full bg-ink font-semibold text-white hover:bg-ink/90"
-                )}
-              >
-                Забронювати урок
-              </button>
             </article>
           </Reveal>
         </div>

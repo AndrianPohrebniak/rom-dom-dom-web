@@ -55,7 +55,7 @@ export function AppSection() {
               href={links.webApp}
               target="_blank"
               rel="noreferrer"
-              className="rounded-full border px-4 py-2.5 text-sm font-medium hover:bg-muted"
+              className="inline-flex h-10 cursor-pointer items-center rounded-full border border-ink/15 bg-background px-4 text-sm font-medium transition-all duration-200 hover:scale-[1.03] hover:bg-muted active:scale-[0.97]"
             >
               Відкрити Web
             </a>

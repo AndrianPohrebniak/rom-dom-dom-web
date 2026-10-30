@@ -2,11 +2,10 @@
 
 import { Reveal } from "@/components/motion/reveal";
 import { LeadFormFields } from "@/components/lead/lead-form-fields";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { links } from "@/constants/links";
 import { LEAD_DIALOG } from "@/constants/dialogs";
 import { openDialog } from "@/actions/dialog";
-import { cn } from "@/lib/utils";
 
 export function LeadForm() {
   return (
@@ -45,16 +44,15 @@ export function LeadForm() {
             </a>
             <p className="pt-2 text-muted-foreground">{links.address}</p>
           </div>
-          <button
+          <Button
             type="button"
+            variant="brand"
+            size="lg"
             onClick={() => openDialog(LEAD_DIALOG)}
-            className={cn(
-              buttonVariants({ size: "lg" }),
-              "mt-6 h-11 rounded-full bg-brand px-5 font-semibold text-brand-foreground hover:bg-brand/90 lg:hidden"
-            )}
+            className="mt-6 lg:hidden"
           >
             Відкрити форму
-          </button>
+          </Button>
         </Reveal>
 
         <Reveal delay={0.08} x={20}>

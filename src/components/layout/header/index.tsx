@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Menu, Phone } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Sheet,
   SheetContent,
@@ -30,7 +30,6 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Закриваємо мобільне меню при переході на desktop
   useEffect(() => {
     if (isDesktop) setMenuOpen(false);
   }, [isDesktop]);
@@ -52,7 +51,7 @@ export function Header() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:h-[4.25rem] sm:px-6">
         <Link
           href="/"
-          className="relative h-9 w-[148px] shrink-0 sm:h-10 sm:w-[160px]"
+          className="relative h-9 w-[148px] shrink-0 cursor-pointer sm:h-10 sm:w-[160px]"
         >
           <Image
             src="/brand/logo.svg"
@@ -68,7 +67,7 @@ export function Header() {
             <a
               key={item.href}
               href={item.href}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              className="cursor-pointer rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
               {item.label}
             </a>
@@ -78,22 +77,21 @@ export function Header() {
         <div className="flex items-center gap-2 sm:gap-3">
           <a
             href={`tel:${links.phone}`}
-            className="hidden items-center gap-2 text-sm font-medium text-foreground transition-opacity hover:opacity-70 md:inline-flex"
+            className="hidden cursor-pointer items-center gap-2 text-sm font-medium text-foreground transition-opacity hover:opacity-70 md:inline-flex"
           >
             <Phone className="size-4 text-brand" />
             {links.phoneDisplay}
           </a>
 
-          <button
+          <Button
             type="button"
+            variant="brand"
+            size="default"
             onClick={handleLeadClick}
-            className={cn(
-              buttonVariants({ size: "lg" }),
-              "hidden h-10 rounded-full bg-brand px-5 text-brand-foreground hover:bg-brand/90 sm:inline-flex"
-            )}
+            className="hidden h-10 sm:inline-flex"
           >
             Залишити заявку
-          </button>
+          </Button>
 
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger
@@ -115,7 +113,7 @@ export function Header() {
                     key={item.href}
                     href={item.href}
                     onClick={() => setMenuOpen(false)}
-                    className="rounded-lg px-3 py-3 text-base font-medium text-foreground hover:bg-muted"
+                    className="cursor-pointer rounded-lg px-3 py-3 text-base font-medium text-foreground hover:bg-muted"
                   >
                     {item.label}
                   </a>
@@ -124,21 +122,20 @@ export function Header() {
               <div className="mt-8 space-y-3 border-t pt-6">
                 <a
                   href={`tel:${links.phone}`}
-                  className="flex items-center gap-2 text-sm font-medium"
+                  className="flex cursor-pointer items-center gap-2 text-sm font-medium"
                 >
                   <Phone className="size-4 text-brand" />
                   {links.phoneDisplay}
                 </a>
-                <button
+                <Button
                   type="button"
+                  variant="brand"
+                  size="lg"
                   onClick={handleLeadClick}
-                  className={cn(
-                    buttonVariants({ size: "lg" }),
-                    "h-11 w-full rounded-full bg-brand text-brand-foreground hover:bg-brand/90"
-                  )}
+                  className="w-full"
                 >
                   Залишити заявку
-                </button>
+                </Button>
               </div>
             </SheetContent>
           </Sheet>

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { links } from "@/constants/links";
 import { openLeadDialog } from "@/constants/lead-actions";
 import { cn } from "@/lib/utils";
@@ -71,24 +71,14 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.22, ease }}
             className="mt-8 flex flex-wrap items-center gap-3"
           >
-            <button
-              type="button"
-              onClick={openLeadDialog}
-              className={cn(
-                buttonVariants({ size: "lg" }),
-                "h-12 rounded-full bg-brand px-6 text-base font-semibold text-brand-foreground shadow-[0_10px_30px_rgba(255,196,0,0.35)] hover:bg-brand/90"
-              )}
-            >
+            <Button type="button" variant="brand" size="xl" onClick={openLeadDialog}>
               Залишити заявку
-            </button>
+            </Button>
             <a
               href={links.video}
               target="_blank"
               rel="noreferrer"
-              className={cn(
-                buttonVariants({ variant: "outline", size: "lg" }),
-                "h-12 rounded-full border-ink/15 bg-background/80 px-6 text-base"
-              )}
+              className={cn(buttonVariants({ variant: "outline", size: "xl" }))}
             >
               Дивитись відео
             </a>
@@ -121,7 +111,7 @@ export function Hero() {
               href={links.webApp}
               target="_blank"
               rel="noreferrer"
-              className="text-sm font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+              className="cursor-pointer text-sm font-medium text-muted-foreground underline-offset-4 transition-transform hover:scale-[1.03] hover:text-foreground hover:underline"
             >
               Відкрити Web
             </a>

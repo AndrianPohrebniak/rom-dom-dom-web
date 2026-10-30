@@ -4,7 +4,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { Reveal } from "@/components/motion/reveal";
 import { Price } from "@/components/price";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { links } from "@/constants/links";
 import { prices } from "@/constants/prices";
 import { theoryIncludes, theoryBgDecor } from "@/constants/theory";
@@ -59,8 +59,8 @@ export function TheoryPricing() {
       <div className="relative z-[1] mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
         <div className="grid items-start gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-10">
           <div>
-            <Reveal x={-24}>
-              <div className="flex items-start gap-4">
+            <Reveal y={20}>
+              <div className="flex items-start gap-3 min-[420px]:gap-4">
                 <div className="min-w-0 flex-1">
                   <p className="mb-3 text-sm font-semibold tracking-wide text-brand-ink uppercase">
                     Теорія
@@ -86,7 +86,7 @@ export function TheoryPricing() {
 
                 <motion.div
                   aria-hidden
-                  className="relative mt-1 hidden w-28 shrink-0 sm:block md:w-36"
+                  className="relative mt-1 w-20 shrink-0 min-[420px]:w-28 md:w-36"
                   animate={{ y: [0, -10, 0], rotate: [0, -5, 0] }}
                   transition={{
                     duration: 2.1,
@@ -138,8 +138,8 @@ export function TheoryPricing() {
             </Reveal>
           </div>
 
-          <Reveal delay={0.08} x={24}>
-            <div className="relative overflow-hidden rounded-[1.75rem] rounded-tr-[2.75rem] bg-ink p-6 text-white shadow-[0_24px_60px_rgba(20,20,20,0.22)] sm:p-8">
+          <Reveal delay={0.08} y={24}>
+            <div className="relative overflow-hidden rounded-[1.75rem] rounded-tr-[2.75rem] bg-ink p-5 text-white shadow-[0_24px_60px_rgba(20,20,20,0.22)] min-[420px]:p-6 sm:p-8">
               <div
                 className="pointer-events-none absolute -right-6 -top-6 size-32 bg-brand"
                 style={{ clipPath: "polygon(0 0, 100% 0, 100% 100%)" }}
@@ -200,23 +200,18 @@ export function TheoryPricing() {
                   href={links.buyCourse}
                   target="_blank"
                   rel="noreferrer"
-                  className={cn(
-                    buttonVariants({ size: "lg" }),
-                    "h-11 rounded-full bg-brand px-5 font-semibold text-brand-foreground hover:bg-brand/90"
-                  )}
+                  className={cn(buttonVariants({ variant: "brand", size: "lg" }))}
                 >
                   Придбати курс
                 </a>
-                <button
+                <Button
                   type="button"
+                  variant="outlineDark"
+                  size="lg"
                   onClick={openLeadDialog}
-                  className={cn(
-                    buttonVariants({ size: "lg" }),
-                    "h-11 rounded-full border border-white/35 bg-transparent font-semibold text-white transition-colors hover:border-white hover:bg-white hover:text-ink"
-                  )}
                 >
                   Залишити заявку
-                </button>
+                </Button>
               </div>
             </div>
           </Reveal>
