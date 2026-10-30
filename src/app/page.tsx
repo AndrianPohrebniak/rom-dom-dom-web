@@ -1,5 +1,6 @@
 import { Header, Footer, PhoneFab } from "@/components/layout";
 import { LeadDialog } from "@/components/lead/lead-dialog";
+import { CallbackDialog } from "@/components/lead/callback-dialog";
 import { Hero } from "@/components/sections/hero";
 import { Stats } from "@/components/sections/stats";
 import { TheoryPricing } from "@/components/sections/theory-pricing";
@@ -30,6 +31,7 @@ export default function HomePage() {
       <Footer />
       <PhoneFab />
       <LeadDialog />
+      <CallbackDialog />
     </>
   );
 }
