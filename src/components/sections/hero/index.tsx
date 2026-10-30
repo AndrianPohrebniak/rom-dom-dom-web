@@ -11,7 +11,14 @@ import { cn } from "@/lib/utils";
 const ease = [0.22, 1, 0.36, 1] as const;
 const view = { once: false, amount: 0.3 } as const;
 
-const headline = ["Права", "через", "додаток."] as const;
+const headline = [
+  "Пройди",
+  "БЕЗКОШТОВНО",
+  "першу",
+  "лекцію",
+  "в",
+  "автошколі.",
+] as const;
 
 export function Hero() {
   return (
@@ -52,11 +59,15 @@ export function Hero() {
             </p>
           </motion.div>
 
-          <h1 className="max-w-xl text-4xl leading-[0.98] font-extrabold tracking-tight text-ink min-[420px]:text-5xl sm:text-6xl lg:text-[4rem]">
+          <h1 className="max-w-xl text-4xl leading-[0.98] font-extrabold tracking-tight text-ink min-[420px]:text-5xl sm:text-5xl lg:text-[3.4rem]">
             {headline.map((word, i) => (
               <motion.span
-                key={word}
-                className="mr-[0.28em] inline-block"
+                key={`${word}-${i}`}
+                className={
+                  word === "БЕЗКОШТОВНО"
+                    ? "mr-[0.28em] inline-block text-brand-ink"
+                    : "mr-[0.28em] inline-block"
+                }
                 initial={{ opacity: 0, y: 40, rotate: -2 }}
                 whileInView={{ opacity: 1, y: 0, rotate: 0 }}
                 viewport={view}
@@ -74,7 +85,7 @@ export function Hero() {
                 clipPath: "inset(0 0% 0 0)",
               }}
               viewport={view}
-              transition={{ duration: 0.7, delay: 0.38, ease }}
+              transition={{ duration: 0.7, delay: 0.55, ease }}
             >
               Авто приїде до тебе.
             </motion.span>

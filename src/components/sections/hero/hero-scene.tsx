@@ -3,19 +3,21 @@
 import { motion } from "framer-motion";
 import { colors } from "@/constants/colors";
 
-const DURATION = 18;
+const DURATION = 20;
 
 /**
- * Крива дорога — максимально плавні cubic (симетричні control points).
+ * Відкритий маршрут: Старт → Теорія → Практика → Іспит → Права.
+ * Дорога обривається одразу після іспиту.
  */
 const ROAD_PATH =
-  "M 80 300 C 40 250, 55 200, 110 185 C 170 168, 190 210, 240 175 C 285 145, 275 95, 315 88 C 350 82, 358 120, 340 165 C 318 220, 295 250, 265 285 C 240 312, 195 330, 145 328 C 105 326, 95 320, 80 300";
+  "M 70 290 C 45 235, 70 175, 145 155 C 195 140, 215 195, 265 145 C 305 105, 295 70, 340 78 C 375 88, 360 145, 310 195 C 265 240, 230 285, 175 308 C 155 318, 170 332, 225 328";
 
 const pins = [
-  { top: "50%", left: "28%", label: "Старт" },
-  { top: "40%", left: "52%", label: "Теорія" },
-  { top: "22%", left: "76%", label: "Практика" },
-  { top: "78%", left: "45%", label: "Іспит" },
+  { top: "70%", left: "18%", label: "Старт" },
+  { top: "36%", left: "38%", label: "Теорія" },
+  { top: "18%", left: "82%", label: "Практика" },
+  { top: "78%", left: "42%", label: "Іспит" },
+  { top: "82%", left: "56%", label: "Права" },
 ] as const;
 
 type BuildingSpec = {
@@ -190,7 +192,7 @@ export function HeroScene() {
   return (
     <div
       className="relative h-full min-h-[300px] w-full overflow-hidden bg-transparent sm:min-h-[360px] lg:min-h-full"
-      aria-label="Маршрут навчання ROMDOMDOM містом"
+      aria-label="Маршрут навчання ROMDOMDOM: від старту до прав"
     >
       <svg
         className="absolute inset-0 size-full"
@@ -227,7 +229,6 @@ export function HeroScene() {
           ))}
         </g>
 
-        {/* непрозора підкладка — дорога суцільно поверх будинків */}
         <path
           d={ROAD_PATH}
           fill="none"
