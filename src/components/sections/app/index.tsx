@@ -61,9 +61,9 @@ function StoreButton({
       whileTap={{ scale: 0.97 }}
       className={cn(
         "inline-flex h-12 cursor-pointer items-center gap-2.5 rounded-2xl",
-        "bg-white px-5 text-sm font-bold text-ink",
-        "shadow-[0_10px_28px_color-mix(in_srgb,var(--ink)_10%,transparent)]",
-        "ring-1 ring-ink/10 transition-shadow hover:shadow-[0_14px_34px_color-mix(in_srgb,var(--ink)_14%,transparent)]"
+        "bg-secondary px-5 text-sm font-bold text-ink",
+        "shadow-[0_10px_28px_color-mix(in_srgb,var(--ink)_8%,transparent)]",
+        "ring-1 ring-ink/12 transition-shadow hover:bg-white hover:shadow-[0_14px_34px_color-mix(in_srgb,var(--ink)_12%,transparent)]"
       )}
     >
       {icon}
@@ -77,15 +77,33 @@ function PhoneMockup() {
     <div className="relative mx-auto w-full max-w-[280px] sm:max-w-[300px]">
       <motion.div
         aria-hidden
-        className="absolute -inset-8 rounded-[3rem] bg-brand/25 blur-3xl"
-        animate={{ scale: [1, 1.08, 1], opacity: [0.45, 0.7, 0.45] }}
+        className="absolute -inset-10 -z-10 rounded-full border-2 border-brand/30"
+        animate={{ scale: [1, 1.08, 1], opacity: [0.4, 0.75, 0.4] }}
         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
       />
       <motion.div
         aria-hidden
-        className="absolute -right-6 top-10 size-20 rounded-full bg-coral/30 blur-2xl"
-        animate={{ y: [0, 16, 0], x: [0, -8, 0] }}
+        className="absolute -top-8 -left-8 -z-10 size-28 rounded-full bg-brand/25"
+        animate={{ y: [0, 14, 0], x: [0, 8, 0] }}
+        transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.div
+        aria-hidden
+        className="absolute -right-10 top-16 -z-10 size-24 rounded-full border-[3px] border-[#ff7a45]/40"
+        animate={{ scale: [1, 1.16, 1], rotate: [0, 18, 0] }}
         transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.div
+        aria-hidden
+        className="absolute -bottom-6 -left-4 -z-10 size-20 rounded-full bg-[#ff7a45]/25"
+        animate={{ y: [0, -12, 0] }}
+        transition={{ duration: 4.4, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.div
+        aria-hidden
+        className="absolute right-2 -bottom-8 -z-10 size-16 rounded-full border-2 border-brand/40"
+        animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0.9, 0.5] }}
+        transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut" }}
       />
 
       <motion.div
@@ -179,12 +197,61 @@ function PhoneMockup() {
 
 export function AppSection() {
   return (
-    <section id="app" className="relative scroll-mt-24 overflow-hidden border-b bg-surface">
+    <section id="app" className="relative scroll-mt-24 overflow-hidden bg-background">
+      {/* задні круги */}
       <motion.div
         aria-hidden
-        className="pointer-events-none absolute -left-16 top-20 size-48 rounded-full bg-brand/20 blur-3xl"
-        animate={{ x: [0, 30, 0], opacity: [0.3, 0.55, 0.3] }}
+        className="pointer-events-none absolute -left-16 top-8 size-52 rounded-full bg-brand/25 blur-2xl"
+        animate={{ x: [0, 28, 0], y: [0, 16, 0], opacity: [0.45, 0.75, 0.45] }}
         transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute top-[18%] right-[6%] size-44 rounded-full border-[3px] border-brand/40"
+        animate={{ scale: [1, 1.14, 1], opacity: [0.45, 0.85, 0.45] }}
+        transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute top-[28%] right-[22%] size-24 rounded-full bg-brand/35"
+        animate={{ y: [0, -18, 0], x: [0, 10, 0] }}
+        transition={{ duration: 5.2, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute right-[12%] bottom-20 size-36 rounded-full border-2 border-[#ff7a45]/45"
+        animate={{ scale: [1, 1.2, 1], rotate: [0, -20, 0], opacity: [0.4, 0.8, 0.4] }}
+        transition={{ duration: 7.2, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
+      />
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute right-[30%] bottom-28 size-20 rounded-full bg-[#ff7a45]/30"
+        animate={{ y: [0, 16, 0], scale: [1, 1.12, 1] }}
+        transition={{ duration: 4.6, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute top-[48%] left-[38%] size-28 rounded-full border-2 border-ink/15"
+        animate={{ scale: [1, 1.22, 1], opacity: [0.3, 0.65, 0.3] }}
+        transition={{ duration: 5.8, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+      />
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute bottom-16 left-[8%] size-32 rounded-full border-[3px] border-brand/30"
+        animate={{ x: [0, 20, 0], y: [0, -12, 0], opacity: [0.4, 0.75, 0.4] }}
+        transition={{ duration: 7.8, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute top-[62%] left-[18%] size-14 rounded-full bg-brand/40"
+        animate={{ y: [0, -20, 0], scale: [1, 1.25, 1] }}
+        transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut", delay: 0.2 }}
+      />
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute top-24 left-[48%] size-16 rounded-full border-2 border-brand/35"
+        animate={{ rotate: [0, 40, 0], scale: [1, 1.15, 1] }}
+        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
       />
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:py-20">
