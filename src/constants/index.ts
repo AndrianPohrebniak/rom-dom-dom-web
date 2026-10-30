@@ -7,4 +7,6 @@ export * from "./instructors";
 export * from "./lead-actions";
 export * from "./links";
 export * from "./nav";
+export * from "./practice";
 export * from "./prices";
+

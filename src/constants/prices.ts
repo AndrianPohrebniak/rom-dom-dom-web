@@ -18,5 +18,11 @@ export const prices = {
     title: "Повний шлях",
     period: "теорія + практика",
   },
+  extraLesson: {
+    amount: 800,
+    hours: 2,
+    title: "Додатковий урок",
+    period: "2 год",
+  },
   installmentFirst: 5800,
 } as const;
