@@ -30,7 +30,7 @@ export function Instructors() {
               y={32}
               x={index % 2 === 0 ? -12 : 12}
             >
-              <article className="group overflow-hidden rounded-3xl border bg-background transition-transform duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(20,20,20,0.08)]">
+              <article className="group overflow-hidden rounded-3xl border bg-background transition-transform duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_color-mix(in_srgb,var(--ink)_8%,transparent)]">
                 <div className="relative aspect-[5/4] overflow-hidden bg-muted">
                   <Image
                     src={person.photo}

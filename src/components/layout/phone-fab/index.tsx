@@ -29,7 +29,7 @@ export function PhoneFab() {
           title={links.phoneDisplay}
           className={cn(
             "inline-flex h-11 cursor-pointer items-center rounded-full bg-ink px-3.5 text-sm font-bold tracking-tight text-white tabular-nums",
-            "shadow-[0_10px_24px_rgba(20,20,20,0.18)] transition-all duration-200 ease-out hover:scale-[1.03] active:scale-95"
+            "shadow-[0_10px_24px_color-mix(in_srgb,var(--ink)_18%,transparent)] transition-all duration-200 ease-out hover:scale-[1.03] active:scale-95"
           )}
           style={{ transitionDelay: open ? "0ms" : "0ms" }}
         >
@@ -43,8 +43,8 @@ export function PhoneFab() {
           aria-label="Telegram"
           title="Telegram"
           className={cn(
-            "inline-flex size-11 cursor-pointer items-center justify-center rounded-full bg-[#229ED9] text-white",
-            "shadow-[0_10px_24px_rgba(20,20,20,0.18)] transition-all duration-200 ease-out hover:scale-[1.06] active:scale-95"
+            "inline-flex size-11 cursor-pointer items-center justify-center rounded-full bg-telegram text-white",
+            "shadow-[0_10px_24px_color-mix(in_srgb,var(--ink)_18%,transparent)] transition-all duration-200 ease-out hover:scale-[1.06] active:scale-95"
           )}
           style={{ transitionDelay: open ? "45ms" : "0ms" }}
         >
@@ -62,8 +62,8 @@ export function PhoneFab() {
           aria-label="Viber"
           title="Viber"
           className={cn(
-            "inline-flex size-11 cursor-pointer items-center justify-center rounded-full bg-[#7360F2] text-white",
-            "shadow-[0_10px_24px_rgba(20,20,20,0.18)] transition-all duration-200 ease-out hover:scale-[1.06] active:scale-95"
+            "inline-flex size-11 cursor-pointer items-center justify-center rounded-full bg-viber text-white",
+            "shadow-[0_10px_24px_color-mix(in_srgb,var(--ink)_18%,transparent)] transition-all duration-200 ease-out hover:scale-[1.06] active:scale-95"
           )}
           style={{ transitionDelay: open ? "90ms" : "0ms" }}
         >
@@ -84,7 +84,7 @@ export function PhoneFab() {
         onClick={() => setOpen((value) => !value)}
         className={cn(
           "inline-flex size-14 cursor-pointer items-center justify-center rounded-full",
-          "bg-brand text-brand-foreground shadow-[0_12px_30px_rgba(255,196,0,0.45)]",
+          "bg-brand text-brand-foreground shadow-[0_12px_30px_color-mix(in_srgb,var(--brand)_45%,transparent)]",
           "transition-transform duration-200 hover:scale-[1.06] active:scale-95"
         )}
       >

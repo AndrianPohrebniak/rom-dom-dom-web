@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { colors } from "@/constants/colors";
 
 const DURATION = 18;
 
@@ -29,27 +30,27 @@ type BuildingSpec = {
 };
 
 const buildings: BuildingSpec[] = [
-  { x: 16, y: 36, w: 54, h: 72, fill: "#FFFFFF", roof: "#E4E4E0", style: "pitch", windows: 6 },
-  { x: 78, y: 24, w: 46, h: 84, fill: "#F2F2F0", roof: "#FFC400", style: "flat", windows: 8 },
+  { x: 16, y: 36, w: 54, h: 72, fill: colors.background, roof: colors.mapBuilding, style: "pitch", windows: 6 },
+  { x: 78, y: 24, w: 46, h: 84, fill: "#F2F2F0", roof: colors.brand, style: "flat", windows: 8 },
   { x: 134, y: 44, w: 60, h: 64, fill: "#FAFAF8", roof: "#D6D6D2", style: "pitch", windows: 6 },
   { x: 210, y: 18, w: 42, h: 90, fill: "#EEEEEC", roof: "#C8C8C4", style: "tower", windows: 9 },
-  { x: 264, y: 32, w: 58, h: 76, fill: "#FFFFFF", roof: "#E8E8E4", style: "flat", windows: 8 },
-  { x: 332, y: 40, w: 50, h: 68, fill: "#F4F4F2", roof: "#FFC400", style: "pitch", windows: 6 },
+  { x: 264, y: 32, w: 58, h: 76, fill: colors.background, roof: colors.border, style: "flat", windows: 8 },
+  { x: 332, y: 40, w: 50, h: 68, fill: "#F4F4F2", roof: colors.brand, style: "pitch", windows: 6 },
   { x: 22, y: 128, w: 62, h: 60, fill: "#F6F6F4", roof: "#DADAD6", style: "flat", windows: 6 },
-  { x: 98, y: 118, w: 50, h: 70, fill: "#FFFFFF", roof: "#E0E0DC", style: "tower", windows: 8 },
+  { x: 98, y: 118, w: 50, h: 70, fill: colors.background, roof: "#E0E0DC", style: "tower", windows: 8 },
   { x: 168, y: 136, w: 72, h: 52, fill: "#EDEDEB", roof: "#C8C8C4", style: "pitch", windows: 6 },
-  { x: 262, y: 122, w: 54, h: 66, fill: "#FAFAF8", roof: "#FFC400", style: "flat", windows: 8 },
+  { x: 262, y: 122, w: 54, h: 66, fill: "#FAFAF8", roof: colors.brand, style: "flat", windows: 8 },
   { x: 330, y: 130, w: 52, h: 58, fill: "#F0F0EE", roof: "#D6D6D2", style: "pitch", windows: 4 },
-  { x: 28, y: 218, w: 56, h: 56, fill: "#FFFFFF", roof: "#E4E4E0", style: "flat", windows: 6 },
-  { x: 100, y: 208, w: 66, h: 66, fill: "#F3F3F1", roof: "#FFC400", style: "pitch", windows: 8 },
+  { x: 28, y: 218, w: 56, h: 56, fill: colors.background, roof: colors.mapBuilding, style: "flat", windows: 6 },
+  { x: 100, y: 208, w: 66, h: 66, fill: colors.secondary, roof: colors.brand, style: "pitch", windows: 8 },
   { x: 186, y: 226, w: 48, h: 48, fill: "#FAFAF8", roof: "#CFCFCB", style: "flat", windows: 4 },
   { x: 252, y: 202, w: 60, h: 72, fill: "#EEEEEC", roof: "#D0D0CC", style: "tower", windows: 9 },
-  { x: 328, y: 216, w: 54, h: 58, fill: "#FFFFFF", roof: "#E8E8E4", style: "pitch", windows: 6 },
+  { x: 328, y: 216, w: 54, h: 58, fill: colors.background, roof: colors.border, style: "pitch", windows: 6 },
   { x: 38, y: 298, w: 72, h: 50, fill: "#F5F5F3", roof: "#DADAD6", style: "flat", windows: 6 },
-  { x: 128, y: 292, w: 52, h: 56, fill: "#FFFFFF", roof: "#FFC400", style: "pitch", windows: 4 },
+  { x: 128, y: 292, w: 52, h: 56, fill: colors.background, roof: colors.brand, style: "pitch", windows: 4 },
   { x: 200, y: 304, w: 64, h: 44, fill: "#F0F0EE", roof: "#C8C8C4", style: "flat", windows: 6 },
-  { x: 284, y: 296, w: 50, h: 52, fill: "#FAFAF8", roof: "#E4E4E0", style: "tower", windows: 6 },
-  { x: 346, y: 308, w: 42, h: 40, fill: "#EEEEEC", roof: "#FFC400", style: "pitch", windows: 4 },
+  { x: 284, y: 296, w: 50, h: 52, fill: "#FAFAF8", roof: colors.mapBuilding, style: "tower", windows: 6 },
+  { x: 346, y: 308, w: 42, h: 40, fill: "#EEEEEC", roof: colors.brand, style: "pitch", windows: 4 },
 ];
 
 function Building({ b }: { b: BuildingSpec }) {
@@ -123,7 +124,7 @@ function Building({ b }: { b: BuildingSpec }) {
             width={ww}
             height={wh}
             rx="1.5"
-            fill={lit ? "#FFC400" : "#E4E4E0"}
+            fill={lit ? colors.brand : colors.mapBuilding}
             opacity={lit ? 0.9 : 1}
           />
         );
@@ -135,16 +136,16 @@ function Building({ b }: { b: BuildingSpec }) {
 function CarGlyph() {
   return (
     <g>
-      <ellipse cx="0" cy="10" rx="22" ry="4" fill="#141414" opacity=".12" />
-      <rect x="-26" y="-10" width="52" height="20" rx="8" fill="#FFC400" />
-      <rect x="8" y="-7" width="14" height="14" rx="3" fill="#1C1C1C" opacity=".45" />
-      <rect x="-18" y="-7" width="12" height="14" rx="3" fill="#1C1C1C" opacity=".28" />
-      <rect x="20" y="-5" width="5" height="4" rx="1" fill="#FFF6D6" />
-      <rect x="20" y="1" width="5" height="4" rx="1" fill="#FFF6D6" />
-      <rect x="-24" y="-5" width="4" height="4" rx="1" fill="#1C1C1C" />
-      <rect x="-24" y="1" width="4" height="4" rx="1" fill="#1C1C1C" />
-      <rect x="-4" y="-12" width="6" height="3" rx="1" fill="#E6B000" />
-      <rect x="-4" y="9" width="6" height="3" rx="1" fill="#E6B000" />
+      <ellipse cx="0" cy="10" rx="22" ry="4" fill={colors.ink} opacity=".12" />
+      <rect x="-26" y="-10" width="52" height="20" rx="8" fill={colors.brand} />
+      <rect x="8" y="-7" width="14" height="14" rx="3" fill={colors.foreground} opacity=".45" />
+      <rect x="-18" y="-7" width="12" height="14" rx="3" fill={colors.foreground} opacity=".28" />
+      <rect x="20" y="-5" width="5" height="4" rx="1" fill={colors.accent} />
+      <rect x="20" y="1" width="5" height="4" rx="1" fill={colors.accent} />
+      <rect x="-24" y="-5" width="4" height="4" rx="1" fill={colors.foreground} />
+      <rect x="-24" y="1" width="4" height="4" rx="1" fill={colors.foreground} />
+      <rect x="-4" y="-12" width="6" height="3" rx="1" fill={colors.brandDeep} />
+      <rect x="-4" y="9" width="6" height="3" rx="1" fill={colors.brandDeep} />
     </g>
   );
 }
@@ -230,7 +231,7 @@ export function HeroScene() {
         <path
           d={ROAD_PATH}
           fill="none"
-          stroke="#ffffff"
+          stroke={colors.background}
           strokeWidth="34"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -238,7 +239,7 @@ export function HeroScene() {
         <path
           d={ROAD_PATH}
           fill="none"
-          stroke="#D8D8D4"
+          stroke={colors.mapRoad}
           strokeWidth="22"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -246,7 +247,7 @@ export function HeroScene() {
         <path
           d={ROAD_PATH}
           fill="none"
-          stroke="#F7F7F5"
+          stroke={colors.mapRoadInner}
           strokeWidth="15"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -255,7 +256,7 @@ export function HeroScene() {
           id="hero-road"
           d={ROAD_PATH}
           fill="none"
-          stroke="#FFC400"
+          stroke={colors.brand}
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeLinejoin="round"

@@ -107,7 +107,7 @@ export function TheoryPricing() {
             </Reveal>
 
             <Reveal delay={0.1} y={20} className="mt-8">
-              <div className="overflow-hidden rounded-[1.5rem] bg-background shadow-[0_16px_40px_rgba(20,20,20,0.08)] ring-1 ring-border">
+              <div className="overflow-hidden rounded-[1.5rem] bg-background shadow-[0_16px_40px_color-mix(in_srgb,var(--ink)_8%,transparent)] ring-1 ring-border">
                 <div className="flex items-start justify-between gap-3 border-b px-4 py-3 sm:px-5">
                   <div>
                     <p className="text-[11px] font-bold tracking-[0.16em] text-brand-ink uppercase">
@@ -139,7 +139,7 @@ export function TheoryPricing() {
           </div>
 
           <Reveal delay={0.08} y={24}>
-            <div className="relative overflow-hidden rounded-[1.75rem] rounded-tr-[2.75rem] bg-ink p-5 text-white shadow-[0_24px_60px_rgba(20,20,20,0.22)] min-[420px]:p-6 sm:p-8">
+            <div className="relative overflow-hidden rounded-[1.75rem] rounded-tr-[2.75rem] bg-ink p-5 text-white shadow-[0_24px_60px_color-mix(in_srgb,var(--ink)_22%,transparent)] min-[420px]:p-6 sm:p-8">
               <div
                 className="pointer-events-none absolute -right-6 -top-6 size-32 bg-brand"
                 style={{ clipPath: "polygon(0 0, 100% 0, 100% 100%)" }}

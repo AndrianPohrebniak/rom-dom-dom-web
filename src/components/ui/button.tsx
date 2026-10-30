@@ -22,7 +22,7 @@ const buttonVariants = cva(
       variant: {
         /** Жовтий brand CTA */
         brand:
-          "bg-brand text-brand-foreground shadow-[0_10px_28px_rgba(255,196,0,0.35)] hover:bg-brand/90",
+          "bg-brand text-brand-foreground shadow-[0_10px_28px_color-mix(in_srgb,var(--brand)_35%,transparent)] hover:bg-brand/90",
         /** Темний ink CTA */
         ink: "bg-ink text-white hover:bg-ink/90",
         /** Світлий outline */

@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "../styles/colors.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -29,6 +30,8 @@
   --color-destructive: var(--destructive);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
+  --color-accent-cream: var(--accent-cream);
+  --color-accent-warm: var(--accent-warm);
   --color-muted-foreground: var(--muted-foreground);
   --color-muted: var(--muted);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -42,8 +45,21 @@
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
   --color-brand-ink: var(--brand-ink);
+  --color-brand-deep: var(--brand-deep);
   --color-ink: var(--ink);
   --color-surface: var(--surface);
+  --color-surface-warm: var(--surface-warm);
+  --color-coral: var(--coral);
+  --color-coral-soft: var(--coral-soft);
+  --color-coral-ink: var(--coral-ink);
+  --color-coral-ink-muted: var(--coral-ink-muted);
+  --color-logo-orange: var(--logo-orange);
+  --color-logo-red: var(--logo-red);
+  --color-telegram: var(--telegram);
+  --color-viber: var(--viber);
+  --color-map-road: var(--map-road);
+  --color-map-road-inner: var(--map-road-inner);
+  --color-map-building: var(--map-building);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -54,43 +70,30 @@
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #1c1c1c;
-  --card: #ffffff;
-  --card-foreground: #1c1c1c;
-  --popover: #ffffff;
-  --popover-foreground: #1c1c1c;
-  --primary: #1c1c1c;
-  --primary-foreground: #ffffff;
-  --secondary: #f3f3f1;
-  --secondary-foreground: #1c1c1c;
-  --muted: #f3f3f1;
-  --muted-foreground: #667085;
-  --accent: #fff6d6;
-  --accent-foreground: #1c1c1c;
+  /* Semantic UI — посилаються на tokens з colors.css */
+  --card: var(--background);
+  --card-foreground: var(--foreground);
+  --popover: var(--background);
+  --popover-foreground: var(--foreground);
+  --primary: var(--foreground);
+  --primary-foreground: var(--background);
+  --secondary-foreground: var(--foreground);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: #e8e8e4;
-  --input: #e8e8e4;
-  --ring: #ffc400;
-  --brand: #ffc400;
-  --brand-foreground: #1a1400;
-  --brand-ink: #b88600;
-  --ink: #141414;
-  --surface: #f7f7f4;
+  --ring: var(--brand);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 0.75rem;
-  --sidebar: #f7f7f4;
-  --sidebar-foreground: #1c1c1c;
-  --sidebar-primary: #1c1c1c;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #fff6d6;
-  --sidebar-accent-foreground: #1c1c1c;
-  --sidebar-border: #e8e8e4;
-  --sidebar-ring: #ffc400;
+  --sidebar: var(--surface);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--foreground);
+  --sidebar-primary-foreground: var(--background);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--brand);
 }
 
 @layer base {

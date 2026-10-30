@@ -243,7 +243,7 @@ export function PracticePricing() {
           </Reveal>
 
           <Reveal delay={0.06} y={24}>
-            <article className="relative flex h-full flex-col overflow-hidden rounded-[1.75rem] rounded-tr-[2.75rem] bg-ink p-5 text-white shadow-[0_24px_50px_rgba(20,20,20,0.25)] min-[420px]:p-6 sm:p-7 lg:-translate-y-3">
+            <article className="relative flex h-full flex-col overflow-hidden rounded-[1.75rem] rounded-tr-[2.75rem] bg-ink p-5 text-white shadow-[0_24px_50px_color-mix(in_srgb,var(--ink)_25%,transparent)] min-[420px]:p-6 sm:p-7 lg:-translate-y-3">
               <div
                 className="pointer-events-none absolute -right-4 -top-4 size-28 bg-brand"
                 style={{ clipPath: "polygon(0 0, 100% 0, 100% 100%)" }}
@@ -319,7 +319,7 @@ export function PracticePricing() {
           </Reveal>
 
           <Reveal delay={0.1} y={24}>
-            <article className="relative flex h-full flex-col overflow-hidden rounded-[1.75rem] rounded-br-[2.5rem] border-2 border-dashed border-brand/60 bg-[linear-gradient(160deg,#fffef5_0%,#ffffff_55%,#fff8d6_100%)] p-5 min-[420px]:p-6 sm:p-7">
+            <article className="relative flex h-full flex-col overflow-hidden rounded-[1.75rem] rounded-br-[2.5rem] border-2 border-dashed border-brand/60 bg-[linear-gradient(160deg,var(--accent-cream)_0%,var(--background)_55%,var(--accent-warm)_100%)] p-5 min-[420px]:p-6 sm:p-7">
               <motion.div
                 aria-hidden
                 className="absolute right-4 top-4 size-10 rounded-full border-2 border-brand/40"

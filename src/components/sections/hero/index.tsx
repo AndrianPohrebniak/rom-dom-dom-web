@@ -16,7 +16,7 @@ const headline = ["Права", "через", "додаток."] as const;
 export function Hero() {
   return (
     <section className="relative overflow-hidden border-b">
-      <div className="absolute inset-0 bg-[linear-gradient(135deg,#ffffff_0%,#ffffff_55%,#f7f7f5_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(135deg,var(--background)_0%,var(--background)_55%,var(--surface-warm)_100%)]" />
       <motion.div
         aria-hidden
         className="pointer-events-none absolute -top-28 -left-10 size-[37rem] rounded-full bg-brand/20 blur-3xl"

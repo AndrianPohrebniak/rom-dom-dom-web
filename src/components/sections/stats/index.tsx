@@ -10,28 +10,28 @@ const toneStyles: Record<
   { card: string; value: string; label: string; blob: string }
 > = {
   brand: {
-    card: "bg-brand text-brand-foreground shadow-[0_18px_40px_rgba(255,196,0,0.35)]",
+    card: "bg-brand text-brand-foreground shadow-[0_18px_40px_color-mix(in_srgb,var(--brand)_35%,transparent)]",
     value: "text-brand-foreground",
     label: "text-brand-foreground/75",
     blob: "bg-ink/10",
   },
   ink: {
-    card: "bg-ink text-white shadow-[0_18px_40px_rgba(20,20,20,0.28)]",
+    card: "bg-ink text-white shadow-[0_18px_40px_color-mix(in_srgb,var(--ink)_28%,transparent)]",
     value: "text-white",
     label: "text-white/65",
     blob: "bg-brand/30",
   },
   cream: {
-    card: "bg-[#fff6d6] text-ink ring-1 ring-brand/30 shadow-[0_16px_36px_rgba(255,196,0,0.16)]",
+    card: "bg-accent text-ink ring-1 ring-brand/30 shadow-[0_16px_36px_color-mix(in_srgb,var(--brand)_16%,transparent)]",
     value: "text-ink",
     label: "text-brand-ink",
     blob: "bg-brand/40",
   },
   coral: {
-    card: "bg-[#ffe8df] text-ink ring-1 ring-[#ff7a45]/30 shadow-[0_16px_36px_rgba(255,122,69,0.18)]",
-    value: "text-[#c2410c]",
-    label: "text-[#9a3412]/80",
-    blob: "bg-[#ff7a45]/25",
+    card: "bg-coral-soft text-ink ring-1 ring-coral/30 shadow-[0_16px_36px_color-mix(in_srgb,var(--coral)_18%,transparent)]",
+    value: "text-coral-ink",
+    label: "text-coral-ink-muted/80",
+    blob: "bg-coral/25",
   },
 };
 
@@ -46,7 +46,7 @@ export function Stats() {
       />
       <motion.div
         aria-hidden
-        className="pointer-events-none absolute -right-8 bottom-0 size-32 rounded-full bg-[#ff7a45]/15 blur-2xl"
+        className="pointer-events-none absolute -right-8 bottom-0 size-32 rounded-full bg-coral/15 blur-2xl"
         animate={{ y: [0, -14, 0], opacity: [0.3, 0.55, 0.3] }}
         transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
       />

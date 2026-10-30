@@ -56,7 +56,7 @@ export function LeadForm() {
         </Reveal>
 
         <Reveal delay={0.08} x={20}>
-          <div className="rounded-3xl border bg-surface p-6 shadow-[0_20px_50px_rgba(20,20,20,0.06)] sm:p-8">
+          <div className="rounded-3xl border bg-surface p-6 shadow-[0_20px_50px_color-mix(in_srgb,var(--ink)_6%,transparent)] sm:p-8">
             <LeadFormFields idPrefix="section-lead" />
           </div>
         </Reveal>

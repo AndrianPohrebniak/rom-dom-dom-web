@@ -46,7 +46,7 @@ export function HowItWorks() {
           />
           <motion.div
             style={{ top: dotTop }}
-            className="absolute left-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-background bg-brand shadow-[0_0_0_3px_rgba(255,196,0,0.25)]"
+            className="absolute left-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-background bg-brand shadow-[0_0_0_3px_color-mix(in_srgb,var(--brand)_25%,transparent)]"
           />
         </div>
 
@@ -58,7 +58,7 @@ export function HowItWorks() {
           />
           <motion.div
             style={{ top: dotTop }}
-            className="absolute left-1/2 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-background bg-brand shadow-[0_0_0_4px_rgba(255,196,0,0.25)]"
+            className="absolute left-1/2 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-background bg-brand shadow-[0_0_0_4px_color-mix(in_srgb,var(--brand)_25%,transparent)]"
           />
         </div>
 
@@ -95,8 +95,8 @@ export function HowItWorks() {
                     "relative isolate overflow-hidden p-5 min-[420px]:p-6 sm:p-7",
                     "rounded-[1.75rem] rounded-tr-[2.75rem]",
                     isDark
-                      ? "bg-ink text-white shadow-[0_24px_50px_rgba(20,20,20,0.28)]"
-                      : "bg-background text-ink shadow-[0_24px_50px_rgba(255,196,0,0.18)] ring-1 ring-brand/40",
+                      ? "bg-ink text-white shadow-[0_24px_50px_color-mix(in_srgb,var(--ink)_28%,transparent)]"
+                      : "bg-background text-ink shadow-[0_24px_50px_color-mix(in_srgb,var(--brand)_18%,transparent)] ring-1 ring-brand/40",
                     isLeft
                       ? "md:col-start-1 md:row-start-1"
                       : "md:col-start-2 md:row-start-1"

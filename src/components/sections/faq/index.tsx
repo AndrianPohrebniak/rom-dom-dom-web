@@ -19,7 +19,7 @@ function FaqItem({
   onToggle: () => void;
 }) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-border/80 bg-background shadow-[0_8px_24px_rgba(20,20,20,0.04)]">
+    <div className="overflow-hidden rounded-2xl border border-border/80 bg-background shadow-[0_8px_24px_color-mix(in_srgb,var(--ink)_4%,transparent)]">
       <button
         type="button"
         onClick={onToggle}
