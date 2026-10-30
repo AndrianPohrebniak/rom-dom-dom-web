@@ -62,7 +62,7 @@ export function TheoryPricing() {
             <Reveal y={20}>
               <div className="flex items-start gap-3 min-[420px]:gap-4">
                 <div className="min-w-0 flex-1">
-                  <p className="mb-3 text-sm font-semibold tracking-wide text-brand-ink uppercase">
+                  <p className="mb-3 text-sm font-bold tracking-wide text-brand-ink uppercase">
                     Теорія
                   </p>
                   <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">

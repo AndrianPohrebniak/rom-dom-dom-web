@@ -165,7 +165,7 @@ export function PracticePricing() {
 
       <div className="relative z-[1] mx-auto max-w-6xl px-4 py-14 min-[420px]:py-16 sm:px-6 lg:py-20">
         <Reveal className="mx-auto max-w-2xl text-center" y={20}>
-          <p className="mb-3 text-sm font-semibold tracking-wide text-brand-ink uppercase">
+          <p className="mb-3 text-sm font-bold tracking-wide text-brand-ink uppercase">
             Практика
           </p>
           <h2 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">

@@ -22,7 +22,7 @@ export function HowItWorks() {
     <section id="how" className="scroll-mt-24 overflow-hidden border-b bg-surface">
       <div className="mx-auto max-w-5xl px-4 pt-14 min-[420px]:pt-16 sm:px-6 lg:pt-20">
         <Reveal className="max-w-2xl" y={20}>
-          <p className="mb-3 text-sm font-semibold tracking-wide text-brand-ink uppercase">
+          <p className="mb-3 text-sm font-bold tracking-wide text-brand-ink uppercase">
             Як навчаємось
           </p>
           <h2 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">

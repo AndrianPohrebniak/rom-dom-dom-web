@@ -9,5 +9,6 @@ export * from "./links";
 export * from "./nav";
 export * from "./practice";
 export * from "./prices";
+export * from "./stats";
 export * from "./theory";
 

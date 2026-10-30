@@ -16,7 +16,7 @@ export function AppSection() {
     <section id="app" className="scroll-mt-24 border-b bg-background">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:py-20">
         <Reveal x={-20}>
-          <p className="mb-3 text-sm font-semibold tracking-wide text-brand-ink uppercase">
+          <p className="mb-3 text-sm font-bold tracking-wide text-brand-ink uppercase">
             Додаток
           </p>
           <h2 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
