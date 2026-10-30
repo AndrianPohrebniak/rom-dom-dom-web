@@ -122,7 +122,7 @@ export function Stats() {
                 </motion.p>
                 <p
                   className={cn(
-                    "relative mt-1.5 text-xs font-medium leading-snug min-[420px]:text-sm",
+                    "relative mt-1.5 text-sm font-semibold leading-snug min-[420px]:text-base",
                     tone.label
                   )}
                 >

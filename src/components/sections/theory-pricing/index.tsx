@@ -69,9 +69,9 @@ export function TheoryPricing() {
                     Курс теорії — лише за{" "}
                     {prices.theory.amount.toLocaleString("uk-UA")} грн
                   </h2>
-                  <p className="mt-4 max-w-md text-muted-foreground">
+                  <p className="mt-4 max-w-md text-base leading-relaxed font-medium text-ink/75 sm:text-lg">
                     Якщо хочеш скласти теоретичний іспит з першого разу — це
-                    для тебе. Формат обираєш сам: додаток або клас на Сихові.
+                    для тебе. Формат обираєш сам: додаток або офлайн.
                   </p>
 
                   <div className="mt-6 flex flex-wrap gap-2">
@@ -113,7 +113,7 @@ export function TheoryPricing() {
                     <p className="text-[11px] font-bold tracking-[0.16em] text-brand-ink uppercase">
                       Offline · локація
                     </p>
-                    <p className="mt-1 text-sm font-semibold text-ink">
+                    <p className="mt-1 text-base font-semibold text-ink">
                       {links.address}
                     </p>
                   </div>
@@ -185,7 +185,7 @@ export function TheoryPricing() {
                 {theoryIncludes.map((item, i) => (
                   <li
                     key={item}
-                    className="flex gap-3 rounded-xl bg-white/5 px-3 py-2.5 text-sm text-white/85"
+                    className="flex gap-3 rounded-xl bg-white/5 px-3 py-2.5 text-[15px] font-medium leading-snug text-white sm:text-base"
                   >
                     <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-brand text-[11px] font-bold text-brand-foreground">
                       {i + 1}

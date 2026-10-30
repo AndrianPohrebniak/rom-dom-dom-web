@@ -61,7 +61,7 @@ function StoreButton({
       whileTap={{ scale: 0.97 }}
       className={cn(
         "inline-flex h-12 cursor-pointer items-center gap-2.5 rounded-2xl",
-        "bg-secondary px-5 text-sm font-bold text-ink",
+        "bg-secondary px-5 text-base font-bold text-ink",
         "shadow-[0_10px_28px_color-mix(in_srgb,var(--ink)_8%,transparent)]",
         "ring-1 ring-ink/12 transition-shadow hover:bg-white hover:shadow-[0_14px_34px_color-mix(in_srgb,var(--ink)_12%,transparent)]"
       )}
@@ -263,7 +263,7 @@ export function AppSection() {
             <h2 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
               ROMDOMDOM у кишені: Web, iOS, Android
             </h2>
-            <p className="mt-4 text-muted-foreground">
+            <p className="mt-4 text-base leading-relaxed font-medium text-ink/75 sm:text-lg">
               Власний застосунок автошколи — рідкість у Львові. Теорія, тести,
               бронювання авто й інструктора — без дзвінків «чи є вільне вікно».
             </p>
@@ -273,7 +273,7 @@ export function AppSection() {
             {features.map((item, i) => (
               <motion.li
                 key={item}
-                className="flex gap-3 text-sm font-medium text-foreground"
+                className="flex gap-3 text-[15px] font-medium leading-snug text-ink sm:text-base"
                 initial={{ opacity: 0, x: -18 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: false, amount: 0.6 }}
@@ -323,7 +323,7 @@ export function AppSection() {
         <Reveal delay={0.1} x={24} className="relative flex flex-col items-center">
           <PhoneMockup />
           <motion.p
-            className="mt-6 max-w-xs text-center text-sm font-medium text-ink/70"
+            className="mt-6 max-w-xs text-center text-base font-semibold text-ink/80"
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false }}

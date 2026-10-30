@@ -22,8 +22,8 @@ export function Footer() {
           <div className="relative h-9 w-[172px]">
             <BrandLogo />
           </div>
-          <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
-            Автошкола категорії B у Львові. Теорія онлайн або на Сихові,
+          <p className="max-w-sm text-base leading-relaxed font-medium text-ink/75">
+            Автошкола категорії B у Львові. Теорія онлайн або на офлайн,
             практика з виїздом авто до тебе — увесь шлях у додатку.
           </p>
           <div className="flex flex-wrap gap-3 pt-1">
@@ -63,7 +63,7 @@ export function Footer() {
               <li key={item.href}>
                 <a
                   href={item.href}
-                  className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                  className="text-base font-medium text-ink/75 transition-colors hover:text-foreground"
                 >
                   {item.label}
                 </a>
@@ -74,7 +74,7 @@ export function Footer() {
 
         <Reveal delay={0.12}>
           <p className="mb-4 text-sm font-semibold">Контакти</p>
-          <ul className="space-y-3 text-sm text-muted-foreground">
+          <ul className="space-y-3 text-base font-medium text-ink/75">
             <li>
               <a
                 href={`tel:${links.phone}`}
@@ -125,7 +125,7 @@ export function Footer() {
         </Reveal>
       </div>
       <div className="border-t">
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-5 text-xs text-muted-foreground sm:px-6">
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-5 text-sm text-ink/70 sm:px-6">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <p>© 2026 ROMDOMDOM</p>
             <p>Автошкола · категорія B · Львів</p>

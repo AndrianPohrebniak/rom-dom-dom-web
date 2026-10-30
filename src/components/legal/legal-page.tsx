@@ -29,7 +29,7 @@ function BlockContent({
   if (block.type === "clause") {
     return (
       <div className="space-y-2">
-        <p className="text-[15px] leading-relaxed text-ink/85">
+        <p className="text-base leading-relaxed font-medium text-ink/85">
           <span className="mr-1.5 font-extrabold text-brand-ink">{block.id}.</span>
           {block.text}
         </p>
@@ -38,7 +38,7 @@ function BlockContent({
             {block.bullets.map((item) => (
               <li
                 key={item}
-                className="relative pl-3 text-[15px] leading-relaxed text-ink/80 before:absolute before:top-[0.55em] before:left-0 before:size-1.5 before:rounded-full before:bg-brand"
+                className="relative pl-3 text-base leading-relaxed font-medium text-ink/80 before:absolute before:top-[0.55em] before:left-0 before:size-1.5 before:rounded-full before:bg-brand"
               >
                 {item}
               </li>
@@ -55,7 +55,7 @@ function BlockContent({
         {block.items.map((item) => (
           <li
             key={item}
-            className="relative pl-4 text-[15px] leading-relaxed text-ink/80 before:absolute before:top-[0.55em] before:left-0 before:size-1.5 before:rounded-full before:bg-brand"
+            className="relative pl-4 text-base leading-relaxed font-medium text-ink/80 before:absolute before:top-[0.55em] before:left-0 before:size-1.5 before:rounded-full before:bg-brand"
           >
             {item}
           </li>
@@ -65,7 +65,7 @@ function BlockContent({
   }
 
   return (
-    <p className="text-[15px] leading-relaxed text-ink/85">{block.text}</p>
+    <p className="text-base leading-relaxed font-medium text-ink/85">{block.text}</p>
   );
 }
 
@@ -96,14 +96,14 @@ export function LegalPage({ document }: { document: LegalDocument }) {
           <h1 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
             {document.title}
           </h1>
-          <p className="mt-4 text-base text-muted-foreground">{document.summary}</p>
+          <p className="mt-4 text-lg font-medium text-ink/75">{document.summary}</p>
         </div>
 
         <div className="mb-8 space-y-4 rounded-[1.75rem] border border-brand/20 bg-white/80 p-5 shadow-[0_18px_44px_color-mix(in_srgb,var(--ink)_6%,transparent)] sm:p-7">
           {document.intro.map((paragraph) => (
             <p
               key={paragraph.slice(0, 48)}
-              className="text-[15px] leading-relaxed text-ink/85"
+              className="text-base leading-relaxed font-medium text-ink/85"
             >
               {paragraph}
             </p>
@@ -146,7 +146,7 @@ export function LegalPage({ document }: { document: LegalDocument }) {
             <p className="mb-3 text-sm font-bold tracking-wide text-brand-ink uppercase">
               Звʼяжіться з нами
             </p>
-            <ul className="space-y-1.5 text-sm text-muted-foreground">
+            <ul className="space-y-1.5 text-base font-medium text-ink/75">
               {document.contact.map((line) => (
                 <li key={line}>{line}</li>
               ))}

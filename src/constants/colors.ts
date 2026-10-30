@@ -23,7 +23,7 @@ export const colors = {
   surfaceWarm: "#f7f7f5",
   secondary: "#f3f3f1",
   muted: "#f3f3f1",
-  mutedForeground: "#667085",
+  mutedForeground: "#3f4a5a",
   border: "#e8e8e4",
 
   accent: "#fff6d6",

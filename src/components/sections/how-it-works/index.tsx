@@ -28,7 +28,7 @@ export function HowItWorks() {
           <h2 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
             Чотири етапи до посвідчення
           </h2>
-          <p className="mt-4 text-muted-foreground">
+          <p className="mt-4 text-base leading-relaxed font-medium text-ink/75 sm:text-lg">
             Скроль вниз — кожен етап з’являється наступною сходинкою.
           </p>
         </Reveal>
@@ -173,10 +173,10 @@ export function HowItWorks() {
                             duration: 0.28,
                           }}
                           className={cn(
-                            "flex gap-3 rounded-2xl px-3 py-2.5 text-sm leading-relaxed sm:text-[0.95rem]",
+                            "flex gap-3 rounded-2xl px-3 py-2.5 text-[15px] font-medium leading-snug sm:text-base",
                             isDark
-                              ? "bg-white/5 text-white/85"
-                              : "bg-surface text-ink/80"
+                              ? "bg-white/5 text-white"
+                              : "bg-surface text-ink"
                           )}
                         >
                           <span

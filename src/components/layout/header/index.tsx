@@ -7,6 +7,7 @@ import {
   Car,
   CarFront,
   Menu,
+  MessageCircle,
   Phone,
   Route,
   Smartphone,
@@ -35,6 +36,7 @@ const navIcons: Record<(typeof navItems)[number]["href"], LucideIcon> = {
   "#app": Smartphone,
   "#instructors": Users,
   "#fleet": CarFront,
+  "#contacts": MessageCircle,
 };
 
 const navTones = [
@@ -44,6 +46,7 @@ const navTones = [
   "bg-ink/10 text-ink",
   "bg-brand/15 text-brand-ink",
   "bg-[#ffe8d6] text-[#9a3412]",
+  "bg-[#e8f6fc] text-[#0284c7]",
 ] as const;
 
 export function Header() {
@@ -89,7 +92,7 @@ export function Header() {
             <a
               key={item.href}
               href={item.href}
-              className="cursor-pointer rounded-full px-3 py-2 text-sm font-semibold text-ink/70 transition-all duration-200 hover:scale-[1.04] hover:bg-brand/25 hover:text-ink"
+              className="cursor-pointer rounded-full px-3 py-2 text-[15px] font-semibold text-ink/80 transition-all duration-200 hover:scale-[1.04] hover:bg-brand/25 hover:text-ink"
             >
               {item.label}
             </a>
@@ -135,7 +138,7 @@ export function Header() {
                 <SheetTitle className="text-left text-xl font-extrabold tracking-tight text-ink">
                   Куди поїдемо?
                 </SheetTitle>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-base font-medium text-ink/75">
                   Обери розділ — або одразу залиш заявку
                 </p>
               </SheetHeader>

@@ -47,7 +47,7 @@ function FaqItem({
             transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden"
           >
-            <p className="max-w-3xl px-5 pb-5 text-sm leading-relaxed text-muted-foreground sm:px-6 sm:pb-6">
+            <p className="max-w-3xl px-5 pb-5 text-base leading-relaxed font-medium text-ink/75 sm:px-6 sm:pb-6">
               {answer}
             </p>
           </motion.div>

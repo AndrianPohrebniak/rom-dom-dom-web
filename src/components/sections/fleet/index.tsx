@@ -118,7 +118,7 @@ export function Fleet() {
           <h2 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
             Машини, на яких навчаєшся
           </h2>
-          <p className="mt-4 text-muted-foreground">
+          <p className="mt-4 text-base leading-relaxed font-medium text-ink/75 sm:text-lg">
             МКП або АКП — обираєш у додатку. Навчальне авто прибуває на вказану
             адресу.
           </p>
@@ -177,7 +177,7 @@ export function Fleet() {
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/35 via-transparent to-transparent" />
                   <motion.span
                     className={cn(
-                      "absolute top-3 left-3 rounded-full px-3 py-1 text-xs font-extrabold",
+                      "absolute top-3 left-3 rounded-full px-3 py-1 text-sm font-extrabold",
                       tone.badge
                     )}
                     animate={{ y: [0, -3, 0] }}
@@ -199,7 +199,7 @@ export function Fleet() {
                   <h3 className="text-lg font-extrabold tracking-tight text-ink">
                     {car.name}
                   </h3>
-                  <p className="mt-1.5 text-sm font-medium text-muted-foreground">
+                  <p className="mt-1.5 text-base font-medium text-ink/75">
                     {car.note}
                   </p>
                 </div>

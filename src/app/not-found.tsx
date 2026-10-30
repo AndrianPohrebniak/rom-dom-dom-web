@@ -156,7 +156,7 @@ export default function NotFound() {
             На головну
           </Link>
           <Link
-            href="/#apply"
+            href="/#contacts"
             className={cn(buttonVariants({ variant: "outline", size: "lg" }))}
           >
             Залишити заявку

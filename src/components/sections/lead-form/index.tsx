@@ -125,7 +125,7 @@ export function LeadForm() {
           <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
             Залишай заявку — ми з тобою звʼяжемось
           </h2>
-          <p className="mt-4 text-base text-muted-foreground">
+          <p className="mt-4 text-base leading-relaxed font-medium text-ink/75 sm:text-lg">
             Пиши сміливо — відповімо швидко. Або одразу в Telegram / Viber чи
             дзвінок.
           </p>
