@@ -51,7 +51,7 @@ export function Header() {
       <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:h-[4.25rem] sm:px-6">
         <Link
           href="/"
-          className="relative h-8 w-[140px] shrink-0 cursor-pointer sm:h-9 sm:w-[152px]"
+          className="relative h-8 w-[158px] shrink-0 cursor-pointer sm:h-9 sm:w-[172px]"
         >
           <BrandLogo priority />
         </Link>

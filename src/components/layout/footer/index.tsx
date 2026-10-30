@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { BrandLogo } from "@/components/brand/logo";
 import { Reveal } from "@/components/motion/reveal";
 import { navItems } from "@/constants/nav";
@@ -15,10 +16,10 @@ const socials = [
 
 export function Footer() {
   return (
-    <footer className="border-t bg-surface">
+    <footer className="border-t bg-background">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.2fr_1fr_1fr]">
         <Reveal className="space-y-4">
-          <div className="relative h-9 w-[152px]">
+          <div className="relative h-9 w-[172px]">
             <BrandLogo />
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
@@ -124,9 +125,28 @@ export function Footer() {
         </Reveal>
       </div>
       <div className="border-t">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <p>© 2026 ROMDOMDOM</p>
-          <p>Автошкола · категорія B · Львів</p>
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-5 text-xs text-muted-foreground sm:px-6">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <p>© 2026 ROMDOMDOM</p>
+            <p>Автошкола · категорія B · Львів</p>
+          </div>
+          <div className="flex flex-wrap gap-x-5 gap-y-1">
+            <Link href="/ugoda-koristuvacha" className="hover:text-foreground">
+              Угода користувача
+            </Link>
+            <Link
+              href="/politika-konfidenciynosti"
+              className="hover:text-foreground"
+            >
+              Політика конфіденційності
+            </Link>
+            <Link
+              href="/politika-sumlinnogo-vikoristannya"
+              className="hover:text-foreground"
+            >
+              Політика сумлінного використання
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
