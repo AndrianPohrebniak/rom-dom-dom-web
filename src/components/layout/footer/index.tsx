@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { BrandLogo } from "@/components/brand/logo";
 import { Reveal } from "@/components/motion/reveal";
 import { navItems } from "@/constants/nav";
 import { links } from "@/constants/links";
@@ -17,13 +18,8 @@ export function Footer() {
     <footer className="border-t bg-surface">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.2fr_1fr_1fr]">
         <Reveal className="space-y-4">
-          <div className="relative h-10 w-[160px]">
-            <Image
-              src="/brand/logo.svg"
-              alt="ROMDOMDOM"
-              fill
-              className="object-contain object-left"
-            />
+          <div className="relative h-9 w-[152px]">
+            <BrandLogo />
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
             Автошкола категорії B у Львові. Теорія онлайн або на Сихові,

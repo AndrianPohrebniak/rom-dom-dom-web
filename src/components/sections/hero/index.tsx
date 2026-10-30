@@ -96,16 +96,24 @@ export function Hero() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={view}
             transition={{ duration: 0.5, delay: 0.56, ease }}
-            className="mt-8 flex flex-wrap items-center gap-3"
+            className="mt-8 flex flex-wrap items-center gap-4"
           >
-            <Button
-              type="button"
-              variant="brand"
-              size="xl"
-              onClick={openLeadDialog}
+            <motion.div
+              animate={{ y: [0, -3, 0] }}
+              transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
             >
-              Залишити заявку
-            </Button>
+              <Button
+                type="button"
+                variant="brand"
+                onClick={openLeadDialog}
+                className="h-14 rounded-[1.35rem] rounded-br-[2.4rem] px-8 text-lg font-extrabold tracking-tight shadow-[0_16px_40px_color-mix(in_srgb,var(--brand)_45%,transparent)] ring-4 ring-brand/25 hover:scale-[1.05] hover:ring-brand/40 sm:h-16 sm:px-10 sm:text-xl"
+              >
+                Залишити заявку
+                <span aria-hidden className="ml-1 inline-block translate-x-0 transition-transform group-hover/button:translate-x-1">
+                  →
+                </span>
+              </Button>
+            </motion.div>
             <a
               href={links.video}
               target="_blank"

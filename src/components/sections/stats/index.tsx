@@ -28,10 +28,10 @@ const toneStyles: Record<
     blob: "bg-brand/40",
   },
   coral: {
-    card: "bg-coral-soft text-ink ring-1 ring-coral/30 shadow-[0_16px_36px_color-mix(in_srgb,var(--coral)_18%,transparent)]",
-    value: "text-coral-ink",
-    label: "text-coral-ink-muted/80",
-    blob: "bg-coral/25",
+    card: "bg-[#ffe0ea] text-ink shadow-[0_16px_36px_rgba(255,122,69,0.22)] ring-1 ring-[#ff7a45]/35",
+    value: "text-[#be123c]",
+    label: "text-[#9f1239]/80",
+    blob: "bg-[#ff7a45]/45",
   },
 };
 
@@ -46,7 +46,7 @@ export function Stats() {
       />
       <motion.div
         aria-hidden
-        className="pointer-events-none absolute -right-8 bottom-0 size-32 rounded-full bg-coral/15 blur-2xl"
+        className="pointer-events-none absolute -right-8 bottom-0 size-32 rounded-full bg-[#ff7a45]/20 blur-2xl"
         animate={{ y: [0, -14, 0], opacity: [0.3, 0.55, 0.3] }}
         transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
       />

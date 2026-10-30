@@ -12,9 +12,9 @@ export const colors = {
   logoRed: "#e40046",
 
   coral: "#ff7a45",
-  coralSoft: "#ffe8df",
-  coralInk: "#c2410c",
-  coralInkMuted: "#9a3412",
+  coralSoft: "#ffe0ea",
+  coralInk: "#be123c",
+  coralInkMuted: "#9f1239",
 
   ink: "#141414",
   foreground: "#1c1c1c",
