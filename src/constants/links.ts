@@ -3,7 +3,9 @@ export const links = {
   phoneDisplay: "+38 (067) 67-88-000",
   website: "https://www.romdomdom.in.ua",
   address: "м. Львів, вул. Сихівська, 20",
-  maps: "https://www.google.com/maps/place/%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F+%D0%A1%D0%B8%D1%85%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0,+20,+%D0%9B%D1%8C%D0%B2%D1%96%D0%B2",
+  maps: "https://www.google.com/maps/place/%D0%90%D0%B2%D1%82%D0%BE%D1%88%D0%BA%D0%BE%D0%BB%D0%B0+%D0%9B%D1%8C%D0%B2%D1%96%D0%B2+RomDomDom/@49.7950121,24.0630205,77m/data=!3m1!1e3!4m15!1m8!3m7!1s0x473ae813560e0d1d:0x57b6c7e70fb7971c!2z0LLRg9C70LjRhtGPINCh0LjRhdGW0LLRgdGM0LrQsCwgMjAsINCb0YzQstGW0LIsINCb0YzQstGW0LLRgdGM0LrQsCDQvtCx0LvQsNGB0YLRjCwg0KPQutGA0LDRl9C90LAsIDc5MDAw!3b1!8m2!3d49.795058!4d24.0631832!16s%2Fg%2F1tz94j00!3m5!1s0x473ae982a70f2f23:0xa91f1abdd422ef1d!8m2!3d49.7950626!4d24.0631081!16s%2Fg%2F11rrvk9m1j?hl=uk",
+  mapsEmbed:
+    "https://maps.google.com/maps?q=%D0%90%D0%B2%D1%82%D0%BE%D1%88%D0%BA%D0%BE%D0%BB%D0%B0+%D0%9B%D1%8C%D0%B2%D1%96%D0%B2+RomDomDom@49.7950626,24.0631081&hl=uk&z=17&output=embed",
   appStore: "https://apps.apple.com/ua/app/romdomdom/id1541853396?l=uk",
   googlePlay:
     "https://play.google.com/store/apps/details?id=com.romdomdom.student&hl=uk",
