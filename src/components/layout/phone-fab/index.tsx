@@ -1,22 +1,95 @@
 "use client";
 
+import { useState } from "react";
+import Image from "next/image";
 import { Phone } from "lucide-react";
 import { links } from "@/constants/links";
 import { cn } from "@/lib/utils";
 
 export function PhoneFab() {
+  const [open, setOpen] = useState(false);
+
   return (
-    <a
-      href={`tel:${links.phone}`}
-      aria-label={`Передзвонити ${links.phoneDisplay}`}
-      className={cn(
-        "fixed right-4 bottom-4 z-40 inline-flex size-14 items-center justify-center rounded-full",
-        "bg-brand text-brand-foreground shadow-[0_12px_30px_rgba(255,196,0,0.45)]",
-        "transition-transform hover:scale-105 active:scale-95",
-        "sm:right-6 sm:bottom-6"
-      )}
+    <div
+      className="group/fab fixed right-4 bottom-4 z-40 flex items-center gap-2.5 sm:right-6 sm:bottom-6"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
     >
-      <Phone className="size-6" />
-    </a>
+      <div
+        className={cn(
+          "flex items-center gap-2 transition-all duration-300 ease-out",
+          open
+            ? "pointer-events-auto translate-x-0 opacity-100"
+            : "pointer-events-none translate-x-3 opacity-0"
+        )}
+      >
+        <a
+          href={`tel:${links.phone}`}
+          aria-label={`Передзвонити ${links.phoneDisplay}`}
+          title={links.phoneDisplay}
+          className={cn(
+            "inline-flex h-11 items-center rounded-full bg-ink px-3.5 text-sm font-bold tracking-tight text-white tabular-nums",
+            "shadow-[0_10px_24px_rgba(20,20,20,0.18)] transition-all duration-300 ease-out hover:scale-105 active:scale-95"
+          )}
+          style={{ transitionDelay: open ? "0ms" : "0ms" }}
+        >
+          {links.phoneDisplay}
+        </a>
+
+        <a
+          href={links.telegram}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Telegram"
+          title="Telegram"
+          className={cn(
+            "inline-flex size-11 items-center justify-center rounded-full bg-[#229ED9] text-white",
+            "shadow-[0_10px_24px_rgba(20,20,20,0.18)] transition-all duration-300 ease-out hover:scale-110 active:scale-95"
+          )}
+          style={{ transitionDelay: open ? "45ms" : "0ms" }}
+        >
+          <Image
+            src="/icons/telegram.svg"
+            alt=""
+            width={22}
+            height={22}
+            className="size-[22px]"
+          />
+        </a>
+
+        <a
+          href={links.viber}
+          aria-label="Viber"
+          title="Viber"
+          className={cn(
+            "inline-flex size-11 items-center justify-center rounded-full bg-[#7360F2] text-white",
+            "shadow-[0_10px_24px_rgba(20,20,20,0.18)] transition-all duration-300 ease-out hover:scale-110 active:scale-95"
+          )}
+          style={{ transitionDelay: open ? "90ms" : "0ms" }}
+        >
+          <Image
+            src="/icons/viber.svg"
+            alt=""
+            width={22}
+            height={22}
+            className="size-[22px] rounded-[6px]"
+          />
+        </a>
+      </div>
+
+      <button
+        type="button"
+        aria-label="Контакти"
+        aria-expanded={open}
+        onClick={() => setOpen((value) => !value)}
+        className={cn(
+          "inline-flex size-14 items-center justify-center rounded-full",
+          "bg-brand text-brand-foreground shadow-[0_12px_30px_rgba(255,196,0,0.45)]",
+          "transition-transform hover:scale-105 active:scale-95"
+        )}
+      >
+        <Phone className="size-6" />
+      </button>
+    </div>
   );
 }
