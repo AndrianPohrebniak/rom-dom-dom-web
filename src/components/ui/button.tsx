@@ -41,9 +41,9 @@ const buttonVariants = cva(
         default: "bg-primary text-primary-foreground hover:bg-primary/85",
       },
       size: {
-        default: "h-9 rounded-full px-4 text-sm",
+        default: "h-9 rounded-full px-4 text-[15px]",
         sm: "h-8 rounded-full px-3 text-xs",
-        lg: "h-11 rounded-full px-5 text-sm font-semibold",
+        lg: "h-11 rounded-full px-5 text-base font-semibold",
         xl: "h-12 rounded-full px-6 text-base font-semibold",
         icon: "size-10 rounded-full",
         "icon-sm": "size-8 rounded-full",

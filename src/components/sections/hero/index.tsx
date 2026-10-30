@@ -85,7 +85,7 @@ export function Hero() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={view}
             transition={{ duration: 0.5, delay: 0.48, ease }}
-            className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg"
+            className="mt-5 max-w-md text-lg leading-relaxed font-medium text-ink/80 sm:text-xl"
           >
             Теорія в додатку або офлайн. Практика — 40 годин. Старт без
             очікування групи.
@@ -161,7 +161,7 @@ export function Hero() {
               href={links.webApp}
               target="_blank"
               rel="noreferrer"
-              className="cursor-pointer text-sm font-bold tracking-wide text-ink/60 underline-offset-4 transition-all hover:scale-[1.03] hover:text-ink hover:underline"
+              className="cursor-pointer text-sm font-bold tracking-wide text-ink/75 underline-offset-4 transition-all hover:scale-[1.03] hover:text-ink hover:underline"
             >
               Web →
             </a>

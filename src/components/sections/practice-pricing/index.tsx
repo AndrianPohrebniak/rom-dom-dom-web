@@ -171,7 +171,7 @@ export function PracticePricing() {
           <h2 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
             40 годин за кермом — і можна здавати
           </h2>
-          <p className="mt-4 text-muted-foreground">
+          <p className="mt-4 text-base leading-relaxed font-medium text-ink/75 sm:text-lg">
             Бронюй заняття в додатку. Авто приїздить до тебе. Додаткові уроки —
             якщо треба ще прокататись.
           </p>
@@ -208,7 +208,7 @@ export function PracticePricing() {
                 <h3 className="mt-2 text-2xl font-extrabold tracking-tight text-ink">
                   {prices.practice.title}
                 </h3>
-                <p className="mt-1 text-sm text-muted-foreground">
+                <p className="mt-1 text-base font-medium text-ink/75">
                   Лише практика після теорії
                 </p>
                 <Price
@@ -220,7 +220,7 @@ export function PracticePricing() {
                   {practiceIncludes.map((item, i) => (
                     <li
                       key={item}
-                      className="flex gap-3 rounded-xl bg-background/80 px-3 py-2 text-sm text-ink/80"
+                      className="flex gap-3 rounded-xl bg-background/80 px-3 py-2.5 text-[15px] font-medium leading-snug text-ink sm:text-base"
                     >
                       <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-brand text-[11px] font-bold text-brand-foreground">
                         {i + 1}
@@ -282,7 +282,7 @@ export function PracticePricing() {
                 <h3 className="mt-2 text-2xl font-extrabold tracking-tight">
                   {prices.full.title}
                 </h3>
-                <p className="mt-1 text-sm text-white/65">
+                <p className="mt-1 text-base font-medium text-white/85">
                   Теорія + 40 годин практики
                 </p>
                 <Price
@@ -296,7 +296,7 @@ export function PracticePricing() {
                   {fullIncludes.map((item, i) => (
                     <li
                       key={item}
-                      className="flex gap-3 rounded-xl bg-white/5 px-3 py-2 text-sm text-white/85"
+                      className="flex gap-3 rounded-xl bg-white/5 px-3 py-2.5 text-[15px] font-medium leading-snug text-white sm:text-base"
                     >
                       <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-brand text-[11px] font-bold text-brand-foreground">
                         {i + 1}
@@ -354,7 +354,7 @@ export function PracticePricing() {
                 <h3 className="mt-2 text-2xl font-extrabold tracking-tight text-ink">
                   {prices.extraLesson.title}
                 </h3>
-                <p className="mt-1 text-sm text-muted-foreground">
+                <p className="mt-1 text-base font-medium text-ink/75">
                   Якщо брати уроки додатково
                 </p>
                 <div className="mt-5">
@@ -362,7 +362,7 @@ export function PracticePricing() {
                     amount={prices.extraLesson.amount}
                     period={prices.extraLesson.period}
                   />
-                  <p className="mt-2 text-sm font-medium text-brand-ink">
+                  <p className="mt-2 text-base font-semibold text-brand-ink">
                     {prices.extraLesson.amount} грн за{" "}
                     {prices.extraLesson.hours} години
                   </p>
@@ -371,7 +371,7 @@ export function PracticePricing() {
                   {extraLessonIncludes.map((item, i) => (
                     <li
                       key={item}
-                      className="flex gap-3 rounded-xl bg-white/80 px-3 py-2 text-sm text-ink/80 ring-1 ring-brand/15"
+                      className="flex gap-3 rounded-xl bg-white/80 px-3 py-2.5 text-[15px] font-medium leading-snug text-ink ring-1 ring-brand/15 sm:text-base"
                     >
                       <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-ink text-[11px] font-bold text-white">
                         {i + 1}

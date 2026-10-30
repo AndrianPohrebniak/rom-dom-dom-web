@@ -9,7 +9,7 @@ import { AppSection } from "@/components/sections/app";
 import { Instructors } from "@/components/sections/instructors";
 import { Fleet } from "@/components/sections/fleet";
 // import { Faq } from "@/components/sections/faq";
-import { LeadForm } from "@/components/sections/lead-form";
+import { Contacts } from "@/components/sections/contacts";
 
 export default function HomePage() {
   return (
@@ -25,7 +25,7 @@ export default function HomePage() {
         <Instructors />
         <Fleet />
         {/* <Faq /> */}
-        <LeadForm />
+        <Contacts />
       </main>
       <Footer />
       <PhoneFab />

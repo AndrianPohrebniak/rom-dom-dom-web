@@ -143,7 +143,7 @@ export function Instructors() {
           <h2 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
             Команда, яка веде до прав
           </h2>
-          <p className="mt-4 text-muted-foreground">
+          <p className="mt-4 text-base leading-relaxed font-medium text-ink/75 sm:text-lg">
             Обирай інструктора в додатку. Заняття — у зручному районі Львова,
             авто приїздить до тебе.
           </p>
@@ -224,7 +224,7 @@ export function Instructors() {
                   >
                     {person.name}
                   </p>
-                  <p className="mt-2 text-xs font-medium text-white/80 sm:text-sm">
+                  <p className="mt-2 text-sm font-medium text-white sm:text-base">
                     {person.note}
                   </p>
                 </motion.div>

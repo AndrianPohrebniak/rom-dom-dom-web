@@ -26,7 +26,7 @@ export function LeadFormFields({
     return (
       <div className="py-6 text-center">
         <p className="text-xl font-semibold text-ink">Дякуємо!</p>
-        <p className="mt-2 text-sm text-muted-foreground">
+        <p className="mt-2 text-base font-medium text-ink/75">
           Заявка прийнята, менеджер звʼяжеться з вами.
         </p>
         <Button
@@ -46,7 +46,7 @@ export function LeadFormFields({
     <form onSubmit={onSubmit} className="space-y-4">
       <div>
         <label
-          className="mb-1.5 block text-sm font-medium"
+          className="mb-1.5 block text-base font-medium"
           htmlFor={`${idPrefix}-name`}
         >
           Імʼя
@@ -61,7 +61,7 @@ export function LeadFormFields({
       </div>
       <div>
         <label
-          className="mb-1.5 block text-sm font-medium"
+          className="mb-1.5 block text-base font-medium"
           htmlFor={`${idPrefix}-phone`}
         >
           Телефон
@@ -77,7 +77,7 @@ export function LeadFormFields({
       </div>
       <div>
         <label
-          className="mb-1.5 block text-sm font-medium"
+          className="mb-1.5 block text-base font-medium"
           htmlFor={`${idPrefix}-interest`}
         >
           Що цікавить
@@ -85,7 +85,7 @@ export function LeadFormFields({
         <select
           id={`${idPrefix}-interest`}
           name="interest"
-          className="h-11 w-full rounded-xl border border-input bg-background px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="h-11 w-full rounded-xl border border-input bg-background px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
           defaultValue="full"
         >
           <option value="theory">Теорія</option>
@@ -96,7 +96,7 @@ export function LeadFormFields({
       <Button type="submit" variant="brand" size="xl" className="w-full">
         Залишити заявку
       </Button>
-      <p className="text-center text-xs text-muted-foreground">
+      <p className="text-center text-sm font-medium text-ink/70">
         Натискаючи кнопку, ти погоджуєшся на звʼязок щодо навчання.
       </p>
     </form>
