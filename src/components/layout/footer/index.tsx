@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { BrandLogo } from "@/components/brand/logo";
 import { Reveal } from "@/components/motion/reveal";
 import { navItems } from "@/constants/nav";
 import { links } from "@/constants/links";
@@ -17,13 +18,8 @@ export function Footer() {
     <footer className="border-t bg-surface">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.2fr_1fr_1fr]">
         <Reveal className="space-y-4">
-          <div className="relative h-10 w-[160px]">
-            <Image
-              src="/brand/logo.svg"
-              alt="ROMDOMDOM"
-              fill
-              className="object-contain object-left"
-            />
+          <div className="relative h-9 w-[152px]">
+            <BrandLogo />
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
             Автошкола категорії B у Львові. Теорія онлайн або на Сихові,
@@ -36,7 +32,7 @@ export function Footer() {
                 href={item.href}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex size-10 items-center justify-center rounded-full border bg-background transition-transform hover:-translate-y-0.5 hover:border-brand/40"
+                className="inline-flex size-10 cursor-pointer items-center justify-center rounded-full border bg-background transition-transform hover:scale-[1.06] hover:border-brand/40"
                 aria-label={item.label}
               >
                 <Image src={item.icon} alt="" width={18} height={18} />
@@ -46,13 +42,13 @@ export function Footer() {
               href={links.tiktok}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex h-10 items-center rounded-full border bg-background px-3 text-xs font-semibold transition-transform hover:-translate-y-0.5 hover:border-brand/40"
+              className="inline-flex h-10 cursor-pointer items-center rounded-full border bg-background px-3 text-xs font-semibold transition-transform hover:scale-[1.03] hover:border-brand/40"
             >
               TikTok
             </a>
             <a
               href={links.viber}
-              className="inline-flex h-10 items-center rounded-full border bg-background px-3 text-xs font-semibold transition-transform hover:-translate-y-0.5 hover:border-brand/40"
+              className="inline-flex h-10 cursor-pointer items-center rounded-full border bg-background px-3 text-xs font-semibold transition-transform hover:scale-[1.03] hover:border-brand/40"
             >
               Viber
             </a>

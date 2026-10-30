@@ -32,7 +32,8 @@ export function LeadFormFields({
         <Button
           type="button"
           variant="outline"
-          className="mt-6 rounded-full"
+          size="lg"
+          className="mt-6"
           onClick={() => closeDialog()}
         >
           Закрити
@@ -92,10 +93,7 @@ export function LeadFormFields({
           <option value="full">Повний шлях</option>
         </select>
       </div>
-      <Button
-        type="submit"
-        className="h-12 w-full rounded-full bg-brand text-base font-semibold text-brand-foreground hover:bg-brand/90"
-      >
+      <Button type="submit" variant="brand" size="xl" className="w-full">
         Залишити заявку
       </Button>
       <p className="text-center text-xs text-muted-foreground">

@@ -2,106 +2,141 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { HeroScene } from "@/components/sections/hero/hero-scene";
 import { links } from "@/constants/links";
 import { openLeadDialog } from "@/constants/lead-actions";
 import { cn } from "@/lib/utils";
 
-const view = { once: false, amount: 0.35 } as const;
 const ease = [0.22, 1, 0.36, 1] as const;
+const view = { once: false, amount: 0.3 } as const;
+
+const headline = ["Права", "через", "додаток."] as const;
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden border-b bg-[radial-gradient(1200px_600px_at_80%_-10%,rgba(255,196,0,0.22),transparent),linear-gradient(180deg,#fffef8_0%,#ffffff_55%,#f7f7f5_100%)]">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:py-20">
-        <div>
-          <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={view}
-            transition={{ duration: 0.45, ease }}
-            className="mb-4 inline-flex rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-xs font-semibold tracking-wide text-ink uppercase"
-          >
-            Автошкола · категорія B · Львів
-          </motion.p>
+    <section className="relative overflow-hidden border-b">
+      <div className="absolute inset-0 bg-[linear-gradient(135deg,var(--background)_0%,var(--background)_55%,var(--surface-warm)_100%)]" />
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute -top-28 -left-10 size-[37rem] rounded-full bg-brand/20 blur-3xl"
+        animate={{ x: [0, 120, 60, -20, 0], y: [0, 80, 140, 60, 0], scale: [1, 1.08, 1.14, 1.05, 1] }}
+        transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+      />
 
-          <motion.h1
-            initial={{ opacity: 0, y: 22 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={view}
-            transition={{ duration: 0.55, delay: 0.05, ease }}
-            className="max-w-xl text-4xl leading-[1.05] font-semibold tracking-tight text-ink sm:text-5xl lg:text-[3.4rem]"
-          >
-            Права через додаток.
-            <span className="block text-brand-ink">Авто приїде до тебе.</span>
-          </motion.h1>
+      <motion.p
+        aria-hidden
+        className="pointer-events-none absolute top-[8%] left-[-4%] z-0 select-none text-[18vw] leading-none font-black tracking-tighter text-ink/[0.04] uppercase sm:top-[4%] sm:text-[14vw]"
+        animate={{ x: ["0%", "2%", "0%"] }}
+        transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+      >
+        ROMDOMDOM
+      </motion.p>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={view}
-            transition={{ duration: 0.5, delay: 0.1, ease }}
-            className="mt-5 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg"
-          >
-            Теорія онлайн у вебдодатку або офлайн на Сихівській, 20. Практика —
-            40 годин. Старт без очікування групи.
-          </motion.p>
-
-          <motion.ul
+      <div className="relative z-[1] mx-auto grid max-w-6xl items-stretch gap-8 px-4 py-12 min-[420px]:py-14 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:gap-0 lg:py-0 lg:min-h-[min(88vh,760px)]">
+        <div className="flex flex-col justify-center lg:py-20 lg:pr-10">
+          <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={view}
-            transition={{ duration: 0.5, delay: 0.16, ease }}
-            className="mt-6 flex flex-wrap gap-2"
+            transition={{ duration: 0.5, ease }}
+            className="mb-5 flex items-center gap-3"
           >
-            {["1 місяць", "6 000 грн", "40 годин практики"].map((item) => (
-              <li
-                key={item}
-                className="rounded-full border bg-background px-3.5 py-1.5 text-sm font-medium text-ink shadow-sm"
+            <motion.span
+              className="inline-block h-2 w-10 bg-brand"
+              animate={{ scaleX: [1, 1.35, 1], originX: 0 }}
+              transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+            />
+            <p className="text-sm font-bold tracking-[0.22em] text-brand-ink uppercase">
+              Rom Dom Dom · Львів · B
+            </p>
+          </motion.div>
+
+          <h1 className="max-w-xl text-4xl leading-[0.98] font-extrabold tracking-tight text-ink min-[420px]:text-5xl sm:text-6xl lg:text-[4rem]">
+            {headline.map((word, i) => (
+              <motion.span
+                key={word}
+                className="mr-[0.28em] inline-block"
+                initial={{ opacity: 0, y: 40, rotate: -2 }}
+                whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+                viewport={view}
+                transition={{ duration: 0.55, delay: 0.08 + i * 0.08, ease }}
               >
-                {item}
-              </li>
+                {word}
+              </motion.span>
             ))}
-          </motion.ul>
+            <motion.span
+              className="mt-2 block text-brand-ink"
+              initial={{ opacity: 0, x: -28, clipPath: "inset(0 100% 0 0)" }}
+              whileInView={{
+                opacity: 1,
+                x: 0,
+                clipPath: "inset(0 0% 0 0)",
+              }}
+              viewport={view}
+              transition={{ duration: 0.7, delay: 0.38, ease }}
+            >
+              Авто приїде до тебе.
+            </motion.span>
+          </h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={view}
+            transition={{ duration: 0.5, delay: 0.48, ease }}
+            className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg"
+          >
+            Теорія в додатку або на Сихові. Практика — 40 годин. Старт без
+            очікування групи.
+          </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={view}
-            transition={{ duration: 0.5, delay: 0.22, ease }}
-            className="mt-8 flex flex-wrap items-center gap-3"
+            transition={{ duration: 0.5, delay: 0.56, ease }}
+            className="mt-8 flex flex-wrap items-center gap-4"
           >
-            <button
-              type="button"
-              onClick={openLeadDialog}
-              className={cn(
-                buttonVariants({ size: "lg" }),
-                "h-12 rounded-full bg-brand px-6 text-base font-semibold text-brand-foreground shadow-[0_10px_30px_rgba(255,196,0,0.35)] hover:bg-brand/90"
-              )}
+            <motion.div
+              animate={{ y: [0, -3, 0] }}
+              transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
             >
-              Залишити заявку
-            </button>
+              <Button
+                type="button"
+                variant="brand"
+                onClick={openLeadDialog}
+                className="h-14 rounded-[1.35rem] rounded-br-[2.4rem] px-8 text-lg font-extrabold tracking-tight shadow-[0_16px_40px_color-mix(in_srgb,var(--brand)_45%,transparent)] ring-4 ring-brand/25 hover:scale-[1.05] hover:ring-brand/40 sm:h-16 sm:px-10 sm:text-xl"
+              >
+                Залишити заявку
+                <span aria-hidden className="ml-1 inline-block translate-x-0 transition-transform group-hover/button:translate-x-1">
+                  →
+                </span>
+              </Button>
+            </motion.div>
             <a
               href={links.video}
               target="_blank"
               rel="noreferrer"
-              className={cn(
-                buttonVariants({ variant: "outline", size: "lg" }),
-                "h-12 rounded-full border-ink/15 bg-background/80 px-6 text-base"
-              )}
+              className={cn(buttonVariants({ variant: "outline", size: "xl" }))}
             >
               Дивитись відео
             </a>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
             viewport={view}
-            transition={{ duration: 0.5, delay: 0.28, ease }}
+            transition={{ duration: 0.5, delay: 0.68 }}
             className="mt-8 flex flex-wrap items-center gap-3"
           >
-            <a href={links.appStore} target="_blank" rel="noreferrer">
+            <a
+              href={links.appStore}
+              target="_blank"
+              rel="noreferrer"
+              className="cursor-pointer transition-transform hover:scale-[1.04]"
+            >
               <Image
                 src="/app/app-store.svg"
                 alt="Завантажити в App Store"
@@ -109,7 +144,12 @@ export function Hero() {
                 height={40}
               />
             </a>
-            <a href={links.googlePlay} target="_blank" rel="noreferrer">
+            <a
+              href={links.googlePlay}
+              target="_blank"
+              rel="noreferrer"
+              className="cursor-pointer transition-transform hover:scale-[1.04]"
+            >
               <Image
                 src="/app/google-play.svg"
                 alt="Завантажити в Google Play"
@@ -121,29 +161,25 @@ export function Hero() {
               href={links.webApp}
               target="_blank"
               rel="noreferrer"
-              className="text-sm font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+              className="cursor-pointer text-sm font-bold tracking-wide text-ink/60 underline-offset-4 transition-all hover:scale-[1.03] hover:text-ink hover:underline"
             >
-              Відкрити Web
+              Web →
             </a>
           </motion.div>
         </div>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.96, y: 24 }}
-          whileInView={{ opacity: 1, scale: 1, y: 0 }}
+          initial={{ opacity: 0, x: 40, scale: 0.98 }}
+          whileInView={{ opacity: 1, x: 0, scale: 1 }}
           viewport={view}
-          transition={{ duration: 0.65, delay: 0.12, ease }}
-          className="relative mx-auto aspect-square w-full max-w-[520px]"
+          transition={{ duration: 0.7, delay: 0.12, ease }}
+          className="relative flex items-center py-6 min-[420px]:py-8 lg:py-12 lg:pl-4"
         >
-          <div className="absolute inset-6 rounded-[2rem] bg-brand/15 blur-2xl" />
-          <Image
-            src="/hero/hero.png"
-            alt="ROMDOMDOM — навчання водінню"
-            fill
-            priority
-            className="relative object-contain drop-shadow-xl"
-            sizes="(max-width: 768px) 90vw, 520px"
-          />
+          <div className="relative w-full">
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.5rem] bg-transparent sm:rounded-[1.75rem] lg:aspect-auto lg:h-[min(560px,70vh)] lg:rounded-[2rem]">
+              <HeroScene />
+            </div>
+          </div>
         </motion.div>
       </div>
     </section>

@@ -10,7 +10,7 @@ export function Instructors() {
     <section id="instructors" className="scroll-mt-24 border-b bg-surface">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
         <Reveal className="max-w-2xl">
-          <p className="mb-3 text-sm font-semibold tracking-wide text-brand-ink uppercase">
+          <p className="mb-3 text-sm font-bold tracking-wide text-brand-ink uppercase">
             Інструктори
           </p>
           <h2 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
@@ -30,7 +30,7 @@ export function Instructors() {
               y={32}
               x={index % 2 === 0 ? -12 : 12}
             >
-              <article className="group overflow-hidden rounded-3xl border bg-background transition-transform duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(20,20,20,0.08)]">
+              <article className="group overflow-hidden rounded-3xl border bg-background transition-transform duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_color-mix(in_srgb,var(--ink)_8%,transparent)]">
                 <div className="relative aspect-[5/4] overflow-hidden bg-muted">
                   <Image
                     src={person.photo}

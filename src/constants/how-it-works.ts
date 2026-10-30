@@ -2,6 +2,8 @@ export const howItWorks = [
   {
     step: "01",
     title: "Старт теорії",
+    image: "/steps/01-start.svg",
+    imageAlt: "Етап 1 — старт теорії в додатку ROMDOMDOM",
     items: [
       "Обираєш формат: онлайн у додатку або офлайн на Сихівській, 20",
       "Завантажуєш ROMDOMDOM (iOS / Android / Web)",
@@ -11,6 +13,8 @@ export const howItWorks = [
   {
     step: "02",
     title: "Лекції та тести",
+    image: "/steps/02-lectures.svg",
+    imageAlt: "Етап 2 — лекції та тести",
     items: [
       "Відео-лекції по 30–40 хв",
       "Проміжний тест після кожної теми",
@@ -20,6 +24,8 @@ export const howItWorks = [
   {
     step: "03",
     title: "Іспит з теорії",
+    image: "/steps/03-exam.svg",
+    imageAlt: "Етап 3 — іспит з теорії",
     items: [
       "Запис на іспит через кабінет водія ГСЦ МВС",
       "Складаєш теоретичний іспит",
@@ -29,6 +35,8 @@ export const howItWorks = [
   {
     step: "04",
     title: "Практика та права",
+    image: "/steps/04-license.svg",
+    imageAlt: "Етап 4 — практика та посвідчення водія",
     items: [
       "Обираєш авто, інструктора, дату й місце в додатку",
       "40 годин практики — авто приїздить до тебе",

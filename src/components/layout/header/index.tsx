@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Menu, Phone } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
+import { BrandLogo } from "@/components/brand/logo";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Sheet,
   SheetContent,
@@ -30,7 +30,6 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Закриваємо мобільне меню при переході на desktop
   useEffect(() => {
     if (isDesktop) setMenuOpen(false);
   }, [isDesktop]);
@@ -46,29 +45,23 @@ export function Header() {
         "sticky top-0 z-50 border-b transition-[background-color,box-shadow,border-color] duration-300",
         scrolled
           ? "border-border/80 bg-background/90 shadow-sm backdrop-blur-xl"
-          : "border-transparent bg-background/70 backdrop-blur-md"
+          : "border-transparent bg-background/80 backdrop-blur-md"
       )}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:h-[4.25rem] sm:px-6">
+      <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:h-[4.25rem] sm:px-6">
         <Link
           href="/"
-          className="relative h-9 w-[148px] shrink-0 sm:h-10 sm:w-[160px]"
+          className="relative h-8 w-[140px] shrink-0 cursor-pointer sm:h-9 sm:w-[152px]"
         >
-          <Image
-            src="/brand/logo.svg"
-            alt="ROMDOMDOM"
-            fill
-            className="object-contain object-left"
-            priority
-          />
+          <BrandLogo priority />
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden items-center gap-0.5 lg:flex">
           {navItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              className="cursor-pointer rounded-full px-3 py-2 text-sm font-semibold text-ink/70 transition-all duration-200 hover:scale-[1.04] hover:bg-brand/25 hover:text-ink"
             >
               {item.label}
             </a>
@@ -78,28 +71,17 @@ export function Header() {
         <div className="flex items-center gap-2 sm:gap-3">
           <a
             href={`tel:${links.phone}`}
-            className="hidden items-center gap-2 text-sm font-medium text-foreground transition-opacity hover:opacity-70 md:inline-flex"
+            className="hidden cursor-pointer items-center gap-2 rounded-full bg-brand/20 px-3.5 py-2 text-sm font-bold text-ink transition-all hover:scale-[1.03] hover:bg-brand/35 md:inline-flex"
           >
-            <Phone className="size-4 text-brand" />
+            <Phone className="size-4 text-brand-ink" />
             {links.phoneDisplay}
           </a>
-
-          <button
-            type="button"
-            onClick={handleLeadClick}
-            className={cn(
-              buttonVariants({ size: "lg" }),
-              "hidden h-10 rounded-full bg-brand px-5 text-brand-foreground hover:bg-brand/90 sm:inline-flex"
-            )}
-          >
-            Залишити заявку
-          </button>
 
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger
               className={cn(
                 buttonVariants({ variant: "outline", size: "icon" }),
-                "lg:hidden"
+                "border-brand/30 bg-brand/10 hover:bg-brand/20 lg:hidden"
               )}
             >
               <Menu className="size-5" />
@@ -115,7 +97,7 @@ export function Header() {
                     key={item.href}
                     href={item.href}
                     onClick={() => setMenuOpen(false)}
-                    className="rounded-lg px-3 py-3 text-base font-medium text-foreground hover:bg-muted"
+                    className="cursor-pointer rounded-xl px-3 py-3 text-base font-semibold text-foreground transition-colors hover:bg-brand/20"
                   >
                     {item.label}
                   </a>
@@ -124,21 +106,20 @@ export function Header() {
               <div className="mt-8 space-y-3 border-t pt-6">
                 <a
                   href={`tel:${links.phone}`}
-                  className="flex items-center gap-2 text-sm font-medium"
+                  className="flex cursor-pointer items-center gap-2 rounded-full bg-brand/15 px-3 py-2 text-sm font-bold"
                 >
-                  <Phone className="size-4 text-brand" />
+                  <Phone className="size-4 text-brand-ink" />
                   {links.phoneDisplay}
                 </a>
-                <button
+                <Button
                   type="button"
+                  variant="brand"
+                  size="lg"
                   onClick={handleLeadClick}
-                  className={cn(
-                    buttonVariants({ size: "lg" }),
-                    "h-11 w-full rounded-full bg-brand text-brand-foreground hover:bg-brand/90"
-                  )}
+                  className="w-full"
                 >
                   Залишити заявку
-                </button>
+                </Button>
               </div>
             </SheetContent>
           </Sheet>

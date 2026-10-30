@@ -1,0 +1,49 @@
+/**
+ * Єдине джерело кольорів бренду.
+ * Tailwind підхоплює їх через @theme у globals.css;
+ * у JS/SVG — через src/constants/colors.ts (ті самі значення).
+ */
+:root {
+  /* Brand yellow */
+  --brand: #ffc400;
+  --brand-foreground: #1a1400;
+  --brand-ink: #b88600;
+  --brand-deep: #e6b000;
+
+  /* Logo pin gradient */
+  --logo-orange: #f77d22;
+  --logo-red: #e40046;
+
+  /* Coral / rose accent */
+  --coral: #ff7a45;
+  --coral-soft: #ffe0ea;
+  --coral-ink: #be123c;
+  --coral-ink-muted: #9f1239;
+
+  /* Neutrals */
+  --ink: #141414;
+  --foreground: #1c1c1c;
+  --background: #ffffff;
+  --surface: #f7f7f4;
+  --surface-warm: #f7f7f5;
+  --secondary: #f3f3f1;
+  --muted: #f3f3f1;
+  --muted-foreground: #667085;
+  --border: #e8e8e4;
+  --input: #e8e8e4;
+
+  /* Soft yellows / cream */
+  --accent: #fff6d6;
+  --accent-foreground: #1c1c1c;
+  --accent-cream: #fffef5;
+  --accent-warm: #fff8d6;
+
+  /* Messengers */
+  --telegram: #229ed9;
+  --viber: #7360f2;
+
+  /* Map / illustration helpers */
+  --map-road: #d8d8d4;
+  --map-road-inner: #f7f7f5;
+  --map-building: #e4e4e0;
+}

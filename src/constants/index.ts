@@ -1,4 +1,5 @@
 export * from "./breakpoints";
+export * from "./colors";
 export * from "./dialogs";
 export * from "./faq";
 export * from "./fleet";
@@ -7,4 +8,8 @@ export * from "./instructors";
 export * from "./lead-actions";
 export * from "./links";
 export * from "./nav";
+export * from "./practice";
 export * from "./prices";
+export * from "./stats";
+export * from "./theory";
+

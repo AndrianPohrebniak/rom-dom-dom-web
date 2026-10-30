@@ -19,12 +19,12 @@ function FaqItem({
   onToggle: () => void;
 }) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-border/80 bg-background shadow-[0_8px_24px_rgba(20,20,20,0.04)]">
+    <div className="overflow-hidden rounded-2xl border border-border/80 bg-background shadow-[0_8px_24px_color-mix(in_srgb,var(--ink)_4%,transparent)]">
       <button
         type="button"
         onClick={onToggle}
         aria-expanded={open}
-        className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6 sm:py-5"
+        className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-muted/40 sm:px-6 sm:py-5"
       >
         <span className="text-base font-medium text-ink">{question}</span>
         <span
@@ -64,7 +64,7 @@ export function Faq() {
     <section id="faq" className="scroll-mt-24 border-b bg-surface">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
         <Reveal className="max-w-2xl">
-          <p className="mb-3 text-sm font-semibold tracking-wide text-brand-ink uppercase">
+          <p className="mb-3 text-sm font-bold tracking-wide text-brand-ink uppercase">
             FAQ
           </p>
           <h2 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">

@@ -10,7 +10,7 @@ export function Fleet() {
     <section id="fleet" className="scroll-mt-24 border-b bg-background">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
         <Reveal className="max-w-2xl">
-          <p className="mb-3 text-sm font-semibold tracking-wide text-brand-ink uppercase">
+          <p className="mb-3 text-sm font-bold tracking-wide text-brand-ink uppercase">
             Автопарк
           </p>
           <h2 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
