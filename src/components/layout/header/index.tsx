@@ -2,7 +2,17 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Menu, Phone } from "lucide-react";
+import {
+  BookOpen,
+  Car,
+  CarFront,
+  Menu,
+  Phone,
+  Route,
+  Smartphone,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 import { BrandLogo } from "@/components/brand/logo";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
@@ -17,6 +27,24 @@ import { links } from "@/constants/links";
 import { openLeadDialog } from "@/constants/lead-actions";
 import { useScreen } from "@/hooks/useScreen";
 import { cn } from "@/lib/utils";
+
+const navIcons: Record<(typeof navItems)[number]["href"], LucideIcon> = {
+  "#theory": BookOpen,
+  "#practice": Car,
+  "#how": Route,
+  "#app": Smartphone,
+  "#instructors": Users,
+  "#fleet": CarFront,
+};
+
+const navTones = [
+  "bg-brand/20 text-brand-ink",
+  "bg-[#ffe0ea] text-[#be123c]",
+  "bg-[#fff0e0] text-[#c2410c]",
+  "bg-ink/10 text-ink",
+  "bg-brand/15 text-brand-ink",
+  "bg-[#ffe8d6] text-[#9a3412]",
+] as const;
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -87,29 +115,79 @@ export function Header() {
               <Menu className="size-5" />
               <span className="sr-only">Меню</span>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[min(100%,20rem)]">
-              <SheetHeader>
-                <SheetTitle className="text-left">Меню</SheetTitle>
+            <SheetContent
+              side="right"
+              className="w-[min(100%,21rem)] gap-0 overflow-hidden border-l-brand/20 bg-[#fffdf8] p-0"
+            >
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 overflow-hidden"
+              >
+                <div className="absolute -top-16 -right-10 size-40 rounded-full bg-brand/25 blur-3xl" />
+                <div className="absolute bottom-24 -left-12 size-36 rounded-full bg-[#ff7a45]/12 blur-3xl" />
+                <div className="absolute top-36 right-6 size-16 rounded-full border border-dashed border-brand/25" />
+              </div>
+
+              <SheetHeader className="relative border-b border-ink/8 px-5 pt-5 pb-4">
+                <div className="relative mb-3 h-8 w-[148px]">
+                  <BrandLogo />
+                </div>
+                <SheetTitle className="text-left text-xl font-extrabold tracking-tight text-ink">
+                  Куди поїдемо?
+                </SheetTitle>
+                <p className="text-sm text-muted-foreground">
+                  Обери розділ — або одразу залиш заявку
+                </p>
               </SheetHeader>
-              <nav className="mt-6 flex flex-col gap-1">
-                {navItems.map((item) => (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setMenuOpen(false)}
-                    className="cursor-pointer rounded-xl px-3 py-3 text-base font-semibold text-foreground transition-colors hover:bg-brand/20"
-                  >
-                    {item.label}
-                  </a>
-                ))}
+
+              <nav className="relative mt-3 flex flex-col gap-2 px-4">
+                {navItems.map((item, index) => {
+                  const Icon = navIcons[item.href];
+                  const tone = navTones[index % navTones.length];
+
+                  return (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setMenuOpen(false)}
+                      className={cn(
+                        "group flex cursor-pointer items-center gap-3 rounded-2xl border border-transparent bg-white/80 px-3 py-3",
+                        "shadow-[0_8px_22px_color-mix(in_srgb,var(--ink)_4%,transparent)]",
+                        "transition-all hover:-translate-y-0.5 hover:border-brand/30 hover:bg-white hover:shadow-[0_12px_28px_color-mix(in_srgb,var(--ink)_8%,transparent)]"
+                      )}
+                    >
+                      <span
+                        className={cn(
+                          "flex size-10 shrink-0 items-center justify-center rounded-xl transition-transform group-hover:scale-110 group-hover:rotate-3",
+                          tone
+                        )}
+                      >
+                        <Icon className="size-5" strokeWidth={2.25} />
+                      </span>
+                      <span className="text-[15px] font-extrabold tracking-tight text-ink">
+                        {item.label}
+                      </span>
+                    </a>
+                  );
+                })}
               </nav>
-              <div className="mt-8 space-y-3 border-t pt-6">
+
+              <div className="relative mt-auto space-y-3 border-t border-ink/8 bg-white/70 px-4 py-5 backdrop-blur-sm">
                 <a
                   href={`tel:${links.phone}`}
-                  className="flex cursor-pointer items-center gap-2 rounded-full bg-brand/15 px-3 py-2 text-sm font-bold"
+                  className="flex cursor-pointer items-center gap-3 rounded-2xl border border-brand/25 bg-brand/15 px-3.5 py-3 transition-transform hover:scale-[1.02]"
                 >
-                  <Phone className="size-4 text-brand-ink" />
-                  {links.phoneDisplay}
+                  <span className="flex size-10 items-center justify-center rounded-xl bg-brand text-brand-foreground">
+                    <Phone className="size-4" />
+                  </span>
+                  <span>
+                    <span className="block text-[11px] font-semibold tracking-wide text-brand-ink uppercase">
+                      Подзвони
+                    </span>
+                    <span className="block text-sm font-extrabold text-ink">
+                      {links.phoneDisplay}
+                    </span>
+                  </span>
                 </a>
                 <Button
                   type="button"
