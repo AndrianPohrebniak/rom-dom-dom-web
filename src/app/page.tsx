@@ -8,7 +8,7 @@ import { HowItWorks } from "@/components/sections/how-it-works";
 import { AppSection } from "@/components/sections/app";
 import { Instructors } from "@/components/sections/instructors";
 import { Fleet } from "@/components/sections/fleet";
-import { Faq } from "@/components/sections/faq";
+// import { Faq } from "@/components/sections/faq";
 import { LeadForm } from "@/components/sections/lead-form";
 
 export default function HomePage() {
@@ -24,7 +24,7 @@ export default function HomePage() {
         <AppSection />
         <Instructors />
         <Fleet />
-        <Faq />
+        {/* <Faq /> */}
         <LeadForm />
       </main>
       <Footer />

@@ -15,10 +15,10 @@ const socials = [
 
 export function Footer() {
   return (
-    <footer className="border-t bg-surface">
+    <footer className="border-t bg-background">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.2fr_1fr_1fr]">
         <Reveal className="space-y-4">
-          <div className="relative h-9 w-[152px]">
+          <div className="relative h-9 w-[172px]">
             <BrandLogo />
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">

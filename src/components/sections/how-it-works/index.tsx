@@ -19,7 +19,7 @@ export function HowItWorks() {
   const dotTop = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
   return (
-    <section id="how" className="scroll-mt-24 overflow-hidden border-b bg-surface">
+    <section id="how" className="scroll-mt-24 overflow-hidden border-b bg-[#faf4ee]">
       <div className="mx-auto max-w-5xl px-4 pt-14 min-[420px]:pt-16 sm:px-6 lg:pt-20">
         <Reveal className="max-w-2xl" y={20}>
           <p className="mb-3 text-sm font-bold tracking-wide text-brand-ink uppercase">
