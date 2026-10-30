@@ -87,7 +87,7 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.48, ease }}
             className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg"
           >
-            Теорія в додатку або на Сихові. Практика — 40 годин. Старт без
+            Теорія в додатку або офлайн. Практика — 40 годин. Старт без
             очікування групи.
           </motion.p>
 

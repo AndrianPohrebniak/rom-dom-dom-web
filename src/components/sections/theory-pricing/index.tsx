@@ -71,7 +71,7 @@ export function TheoryPricing() {
                   </h2>
                   <p className="mt-4 max-w-md text-muted-foreground">
                     Якщо хочеш скласти теоретичний іспит з першого разу — це
-                    для тебе. Формат обираєш сам: додаток або клас на Сихові.
+                    для тебе. Формат обираєш сам: додаток або офлайн.
                   </p>
 
                   <div className="mt-6 flex flex-wrap gap-2">

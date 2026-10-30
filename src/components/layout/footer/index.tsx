@@ -23,7 +23,7 @@ export function Footer() {
             <BrandLogo />
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
-            Автошкола категорії B у Львові. Теорія онлайн або на Сихові,
+            Автошкола категорії B у Львові. Теорія онлайн або на офлайн,
             практика з виїздом авто до тебе — увесь шлях у додатку.
           </p>
           <div className="flex flex-wrap gap-3 pt-1">
